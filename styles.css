@@ -326,3 +326,31 @@ body {
 }
 
 #demo .public-demo-notice { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: 2rem; text-align: center; pointer-events: none; }
+
+.fullscreen-controls {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+}
+.fullscreen-controls button, #fullscreen-status:not(:empty) {
+  color: #f2f6ff;
+  background: #0b1224ed;
+  border: 1px solid #637694;
+  border-radius: 8px;
+}
+.fullscreen-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.fullscreen-controls button:focus-visible { outline: 2px solid #a6f4d3; outline-offset: 2px; }
+#fullscreen-toggle .collapse, #fullscreen-toggle[data-active] .expand { display: none; }
+#fullscreen-toggle[data-active] .collapse { display: inline; }
+#fullscreen-status:not(:empty) { direction: rtl; padding: 5px 8px; font-size: 14px; }

@@ -17,6 +17,55 @@ for (let i = 0; i < count; i++) {
 }
 sky.append(stars);
 
+const fullscreenButton = document.querySelector('#fullscreen-toggle');
+const fullscreenStatus = document.querySelector('#fullscreen-status');
+const portrait = matchMedia('(orientation: portrait)');
+let fullscreenPending = false;
+let fullscreenMessage = '';
+let suggestRotation = false;
+const syncFullscreenStatus = () => {
+  const rotationHint = suggestRotation && portrait.matches ? 'סובבו את המכשיר לרוחב' : '';
+  fullscreenStatus.textContent = [fullscreenMessage, rotationHint].filter(Boolean).join(' — ');
+};
+const syncFullscreen = () => {
+  const active = Boolean(document.fullscreenElement);
+  const label = active ? 'יציאה ממסך מלא' : 'מסך מלא';
+  fullscreenButton.toggleAttribute('data-active', active);
+  fullscreenButton.setAttribute('aria-label', label);
+  fullscreenButton.title = label;
+  if (!active) suggestRotation = false;
+  syncFullscreenStatus();
+};
+document.addEventListener('fullscreenchange', syncFullscreen);
+if (portrait.addEventListener) portrait.addEventListener('change', syncFullscreenStatus);
+else portrait.addListener?.(syncFullscreenStatus);
+fullscreenButton.addEventListener('click', async () => {
+  if (fullscreenPending) return;
+  fullscreenPending = true;
+  fullscreenMessage = '';
+  suggestRotation = false;
+  syncFullscreenStatus();
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      return;
+    }
+    await document.documentElement.requestFullscreen();
+    try {
+      await screen.orientation.lock('landscape');
+    } catch {
+      suggestRotation = Boolean(document.fullscreenElement);
+      syncFullscreenStatus();
+    }
+  } catch {
+    fullscreenMessage = 'מסך מלא אינו זמין';
+    suggestRotation = true;
+    syncFullscreenStatus();
+  } finally {
+    fullscreenPending = false;
+  }
+});
+
 const opening = document.querySelector('#opening');
 const challenge = opening.querySelector('template');
 if (new URLSearchParams(location.search).get('opening') !== 'a') {
