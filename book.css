@@ -1,0 +1,126 @@
+.reveal .slides #book {
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: right;
+  --mint: #a6f4d3;
+  --gold: #ffd589;
+}
+#book .book-art, #book .book-flight, #book .book-map, #book .book-roles, #book .book-proof, #book svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+#book h2 { margin: 0; font-weight: 790; line-height: 1.13; }
+#book em { color: var(--mint); font-style: normal; }
+#book .book-hook, #book .book-title {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-shadow: 0 3px 20px #030819;
+}
+#book .book-hook { font-size: 66px; }
+#book .book-hook em { color: var(--gold); }
+#book .book-title { font-size: 34px; font-weight: 500; line-height: 1.45; }
+#book .book-title h2 { color: var(--gold); font-size: 126px; }
+#book .book-title p { margin: 0 0 48px; font-size: 29px; }
+#book .book-title strong { display: block; color: var(--mint); margin-top: 14px; }
+#book:has(.visible) .book-hook,
+#book:has(.visible > .book-map) .book-title,
+#book:has(.visible > .book-roles) .book-map h2,
+#book:has(.visible > .book-proof) .book-roles h2 { visibility: hidden; }
+#book:has(.visible > .book-map) .book-art { opacity: .065; }
+
+#book .book-map, #book .book-roles, #book .book-proof { text-align: center; }
+#book :is(.book-map,.book-roles,.book-proof) h2 { margin-top: 34px; font-size: 56px; }
+#book .book-proof p { position: absolute; bottom: 40px; right: 95px; font-size: 27px; color: #bee0dc; }
+#book .book-proof em { color: var(--gold); }
+#book .book-node {
+  --diameter: 140px;
+  position: absolute;
+  top: 363px;
+  left: 195px;
+  width: 340px;
+  transform: translate(-50%, calc(var(--diameter) / -2));
+  font-size: 33px;
+  font-weight: 720;
+}
+#book .book-node i {
+  display: block;
+  margin: 0 auto 9px;
+  width: var(--diameter);
+  height: var(--diameter);
+  background: url("assets/crew.png") 0 0 / 200% 200%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--mint), 0 0 0 11px #78ffdb14, 0 0 48px #4ae4c333;
+}
+#book .captain { top: 167px; }
+#book .navigator i { background-position: right top; }
+#book .mechanic { top: 559px; }
+#book .mechanic i { background-position: left bottom; }
+#book .race { left: 650px; --diameter: 188px; }
+#book .race i { background-position: right bottom; }
+#book .ship { left: 1060px; --diameter: 248px; }
+#book .ship i { background: url("assets/gai-do.png") 27% 0 / 290% auto; }
+#book.in-flight .book-art { display: none; }
+#book.in-flight .ship i { background: none; }
+#book.in-flight .book-flight { z-index: 1; pointer-events: none; }
+#book.in-flight .book-hook, #book.in-flight .book-title { z-index: 2; }
+
+#book .book-link, #book .book-route {
+  fill: none;
+  stroke: #8cddcb;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 6px #62ffdca6);
+}
+#book .book-route { stroke: var(--gold); stroke-width: 5; filter: drop-shadow(0 0 6px #ffbb44); }
+#book .book-edge {
+  position: absolute;
+  left: 410px;
+  top: 363px;
+  transform: translate(-50%, -50%);
+  font-size: 27px;
+  font-weight: 650;
+  color: var(--mint);
+  padding: 3px 9px;
+  background: #081619;
+  border-radius: 9px;
+}
+#book .ship-edge { left: 840px; }
+#book .book-roles span:first-of-type { top: 214px; }
+#book .book-roles span:last-of-type { top: 512px; }
+#book:not(:has(.visible > .book-roles)) .crew-links,
+#book:not(:has(.visible > .book-proof)) .book-route { display: none; }
+#book:has(.visible > .book-proof) .side { opacity: .24; }
+#book:has(.visible > .book-proof) .book-edge:not(.side) { color: var(--gold); }
+#book:has(.visible > .book-proof) .book-node:not(.side) i {
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 12px #ffc75816, 0 0 52px #ffb52f55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #book.launching .book-title { animation: book-fade .6s 1.45s backwards; }
+  #book.docking .book-map { animation: book-fade .6s .85s backwards; }
+  #book.docking .visible .book-link { animation-delay: 1.25s; }
+  #book.docking .visible .book-edge { animation-delay: 1.7s; }
+  #book.present { animation: book-fade .6s both; }
+  #book .book-art, #book .side { transition: opacity .55s; }
+  #book .book-node i { transition: box-shadow .35s; }
+  #book:has(.visible > .book-proof) .race i { transition-delay: .42s; }
+  #book:has(.visible > .book-proof) .navigator i { transition-delay: .9s; }
+  #book:has(.visible > .book-proof) .side { transition-delay: .55s; }
+  #book.present .visible .book-node { animation: book-fade .6s .25s backwards; }
+  #book.present .visible .book-link { animation: book-draw 1s ease-in-out backwards; }
+  #book.present .visible .book-edge { animation: book-fade .45s .46s backwards; }
+  #book.present .book-route { animation: book-draw 1.3s ease-in-out backwards; }
+  #book.present .visible .book-proof { animation: book-fade .5s 1.05s backwards; }
+  @keyframes book-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes book-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #book .fragment { transition: none; }
+}

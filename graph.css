@@ -1,0 +1,93 @@
+.reveal .slides .knowledge {
+  height: 100%;
+  text-align: center;
+  --mint: #91ffda;
+  --person: #d5b1ff;
+  --place: #7fdbff;
+}
+.knowledge canvas, .knowledge .fragment { position: absolute; inset: 0; pointer-events: none; }
+.knowledge :is(h2,p) { margin: 0; }
+.knowledge :is(.trip-note,.example-map,.graph-title) { position: absolute; display: none; }
+.knowledge em { font-style: normal; color:var(--mint); }
+.knowledge:is([data-stage="1"],[data-stage="2"]) .trip-note {
+  display:block;
+  top:226px;
+  left:110px;
+  width:1060px;
+  padding:46px 0 58px;
+  border-radius:26px;
+  border:1px solid #97e9df88;
+  background:linear-gradient(125deg,#163036f5,#0b171df7);
+  box-shadow:0 0 90px #62edff1a;
+}
+.trip-note header { color:#a0ccc9; font-size:29px; margin-bottom:24px; }
+.trip-note header::before { content:"✦"; margin-left:12px; color:var(--mint); }
+.trip-note p { font-size:47px; font-weight:600; }
+.knowledge[data-stage="2"] .trip-note {
+  top:58px; padding:0; border-color:transparent;
+  background:none; box-shadow:none;
+}
+.knowledge[data-stage="2"] .trip-note header { display:none; }
+.knowledge[data-stage="2"] .trip-note span:first-child, .teacher { --hue:var(--person); }
+.knowledge[data-stage="2"] .trip-note span:nth-child(2), .knowledge .event { --hue:var(--mint); }
+.knowledge[data-stage="2"] .trip-note span:last-child, .knowledge .city { --hue:var(--place); }
+.trip-note span { color:var(--hue,inherit); }
+.knowledge[data-stage="2"] .example-map { display:block; inset:0; }
+.knowledge .concept, .knowledge .relation {
+  position:absolute;
+  top:346px;
+  transform:translate(-50%,-50%);
+}
+.knowledge .concept {
+  width:216px; height:216px; display:grid; place-items:center;
+  color:var(--hue); font-size:32px;
+}
+.knowledge .concept::before {
+  content:""; position:absolute; inset:0; border:2px solid;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 25%,color-mix(in srgb, currentColor 19%,transparent),#08151c 80%);
+  box-shadow:0 0 48px color-mix(in srgb, currentColor 18%,transparent),inset 0 0 22px #a7edff1a;
+}
+.knowledge .concept b { position:relative; }
+.knowledge .teacher { left:1060px; }
+.knowledge .event { left:640px; }
+.knowledge .city { left:220px; }
+.knowledge .relation { width:204px; font-size:27px; padding-bottom:52px; }
+.knowledge .organizes { left:850px; }
+.knowledge .destination { left:430px; }
+.knowledge .relation::after {
+  content:""; position:absolute; left:0; right:0; bottom:calc(50% - 9px);
+  height:18px; background:#abdadb;
+  clip-path:polygon(0 50%,8% 0,8% 43%,100% 43%,100% 57%,8% 57%,8% 100%);
+}
+.map-key {
+  position:absolute; top:557px; left:0; right:0;
+  display:flex; justify-content:center; gap:64px;
+  font-size:32px;
+}
+.map-key strong { display:block; color:var(--mint); font-size:37px; }
+.knowledge .recall {
+  position:absolute; inset:0 0 auto; padding:26px 0 50px;
+  background:linear-gradient(#050c10ed, #050c10bd 58%, transparent);
+  font-size:56px; line-height:1.25;
+}
+.knowledge .recall:empty { display:none; }
+.knowledge .graph-title {
+  opacity:0; visibility:hidden;
+  display:block; right:82px; top:183px; text-align:right;
+}
+.knowledge[data-stage="5"] .graph-title { opacity:1; visibility:visible; }
+.graph-title h2 { color:var(--mint); font-size:98px; line-height:1.25; }
+.graph-title small { font-size:34px; color:#b3ced9; }
+.knowledge .graph-title p { margin-top:30px; font-size:48px; line-height:1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .knowledge.present[data-stage="1"] .trip-note { animation:focus-note 1.25s cubic-bezier(.2,.7,.3,1) backwards; }
+  .knowledge.present .concept::before { animation:arrive .65s .65s backwards; }
+  .knowledge.present .relation { animation:link-in .7s 1.45s backwards; }
+  .knowledge.present .destination { animation-delay:1.95s; }
+  .knowledge.present .map-key { animation:arrive .6s 2.6s backwards; }
+  .knowledge.present .graph-title { transition:opacity .35s, visibility .35s; }
+  .knowledge.present[data-stage="5"] .graph-title { transition:opacity .7s .75s, visibility 0s; }
+  @keyframes link-in { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
+  @keyframes focus-note { from { opacity:0; transform:scale(.035) translateY(180px) rotate(-8deg); } }
+}

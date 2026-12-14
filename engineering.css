@@ -1,0 +1,69 @@
+.reveal .slides #engineering {
+  height: 100%;
+  padding: 0;
+  text-align: center;
+  --gold: #ffd589;
+  --mint: #a6f4d3;
+}
+#engineering :is(canvas,svg,.fragment,.eng-parts) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  pointer-events: none;
+}
+#engineering :is(h2,p) {
+  position: absolute;
+  margin: 0;
+  width: 100%;
+  line-height: 1.17;
+  font-weight: 740;
+  text-shadow: 0 2px 18px #030d11;
+}
+#engineering em { color: var(--mint); font-style: normal; }
+#engineering :is(.eng-intro,.eng-build) h2 { top: 40px; font-size: 55px; }
+#engineering :is(.eng-intro,.eng-build) p { bottom: 40px; font-size: 67px; }
+#engineering .eng-intro em, #engineering .eng-invent em { color: var(--gold); }
+#engineering:not([data-step="0"]) .eng-intro,
+#engineering:not([data-step="1"]) .eng-parts,
+#engineering:not([data-step="2"]) .eng-build { display: none; }
+
+#engineering .eng-parts p {
+  width: 342px;
+  font-size: 37px;
+  top: 68px;
+  right: 26px;
+  text-align: right;
+}
+#engineering .eng-parts p:nth-of-type(even) { left: 26px; right: auto; text-align: left; }
+#engineering .eng-parts p:nth-of-type(n+3) { top: 548px; }
+#engineering .eng-parts em { display: block; }
+#engineering .eng-parts p:nth-of-type(even) em { color: var(--gold); }
+#engineering path {
+  stroke: var(--mint);
+  fill: none;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 4px #71f3d0);
+}
+#engineering path:nth-child(even) { stroke: var(--gold); filter: drop-shadow(0 0 4px #ffcc76); }
+#engineering .eng-invent { top: 302px; font-size: 83px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #engineering.entering .eng-intro p { animation: engineer-in .6s .7s backwards; }
+  #engineering.forward .eng-parts :is(p,path) { animation: engineer-in .45s .6s backwards; }
+  #engineering.forward .eng-parts :is(p,path):nth-of-type(2) { animation-delay: 1.15s; }
+  #engineering.forward .eng-parts :is(p,path):nth-of-type(3) { animation-delay: 1.7s; }
+  #engineering.forward .eng-parts :is(p,path):nth-of-type(4) { animation-delay: 2.25s; }
+  #engineering.forward .eng-build p { animation: engineer-in .55s 1.6s backwards; }
+  #engineering.forward[data-step="3"] .eng-invent { animation: engineer-in .75s 2.15s backwards; }
+  @keyframes engineer-in { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #engineering .fragment, #engineering .eng-invent { transition: none; }
+}
+#engineering.no-gl canvas { background: url('assets/gai-do.png') center 35% / cover; opacity: .45; }
+#engineering.no-gl[data-step="1"] canvas { opacity: .25; }
+#engineering.no-gl[data-step="3"] canvas { display: none; }

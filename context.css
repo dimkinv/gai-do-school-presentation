@@ -1,0 +1,98 @@
+.reveal .slides .context-slide {
+  height: 100%;
+  text-align: center;
+  --mint: #bcf3d3;
+  --juice: #ffc47c;
+}
+.context-slide .fragment { position: absolute; }
+.context-slide :is(h2,h3,p) { margin: 0; }
+.context-input {
+  position: absolute;
+  inset: 60px 90px auto;
+  padding: 30px 0 34px;
+  border: 2px solid transparent;
+  border-radius: 36px;
+  transform: translateY(210px);
+}
+.context-slide h2 { font-size: 76px; line-height: 1.3; }
+.context-slide em { font-style: normal; color: var(--mint); }
+.context-slide .clue {
+  margin-top: 30px;
+  font-size: 43px;
+  line-height: 1.5;
+  color: #d4e5e6;
+}
+.context-slide mark {
+  position: relative;
+  color: inherit;
+  background: transparent;
+  border-radius: .2em;
+}
+.context-slide :is(.clue,.unknown,.known,.meaning) { visibility: hidden; }
+.context-slide .reply {
+  position: absolute;
+  inset: 390px 0 auto;
+  font-size: 51px;
+  font-weight: 550;
+}
+.reply p { position: absolute; width: 100%; }
+.reply span {
+  color: var(--mint);
+  text-shadow: 0 0 22px #78ffc9;
+  margin-left: 10px;
+}
+.context-slide:has([data-reveal="unknown"].visible) .context-input { transform: translateY(130px); }
+.context-slide:has([data-reveal="unknown"].current-fragment) .unknown,
+.context-slide:has([data-reveal="clue"].visible) .clue,
+.context-slide:has([data-reveal="answer"].visible) .known,
+.context-slide:has([data-reveal="context"].visible) .meaning { visibility: visible; }
+.context-slide:has([data-reveal="clue"].visible) .context-input { transform: none; }
+.context-slide:has([data-reveal="clue"].visible) .reply { top: 445px; }
+.context-slide:has([data-reveal="answer"].visible) mark {
+  color: var(--juice);
+  background: #ffb2521f;
+  box-shadow: 0 0 24px #ffbe641c;
+}
+.context-slide .known strong { color: var(--juice); }
+.context-slide:has([data-reveal="context"].visible) .context-input {
+  transform: translateY(-25px) scale(.88);
+  border-color: #95f1d1;
+  box-shadow: inset 0 0 48px #73fac013, 0 0 30px #73fac01f;
+}
+.context-slide:has([data-reveal="context"].visible) .reply {
+  top: 365px;
+  transform: scale(.84);
+}
+.context-slide .meaning { position: absolute; inset: 480px 0 auto; }
+.meaning h3 { color: var(--mint); font-size: 62px; }
+.meaning p { font-size: 42px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .context-input, .context-slide .reply { transition: transform .65s, top .65s, border-color .65s, box-shadow .65s; }
+  .context-slide:has([data-reveal="unknown"].current-fragment) .unknown,
+  .context-slide:has([data-reveal="clue"].visible) .clue,
+  .context-slide:has([data-reveal="context"].visible) .meaning {
+    animation: arrive .55s .35s backwards;
+  }
+  .context-slide:has([data-reveal="answer"].current-fragment) .known {
+    animation: arrive .55s .9s backwards;
+  }
+  .context-slide:has([data-reveal="answer"].current-fragment) mark::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff4d4;
+    box-shadow: 0 0 18px 5px #ffac44, 8px -16px 2px -1px #ffca78,
+      -6px -26px 1px -2px #ffe2ac, 3px -38px 2px -2px #ffac44, -8px -49px 1px -3px #ffca78;
+    animation: clue-trail .95s .1s both;
+  }
+  @keyframes clue-trail {
+    0% { opacity: 0; transform: scale(.1); }
+    25%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-4px, 148px) scale(1.25); }
+  }
+}

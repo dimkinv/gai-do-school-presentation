@@ -1,0 +1,120 @@
+.reveal .slides .retrieval {
+  height: 100%;
+  text-align: center;
+  --mint: #bcf3d3;
+  --ink: #abcbd0;
+}
+.retrieval canvas { position: absolute; inset: 0; pointer-events: none; }
+.retrieval :is(h2,h3,p) { margin: 0; }
+.retrieval .fragment { position: absolute; }
+.retrieval h2 {
+  position: absolute;
+  inset: 35px 0 auto;
+  font-size: 55px;
+  line-height: 1.3;
+}
+.retrieval h2 span { color: var(--mint); }
+.retrieval .hub {
+  position: absolute;
+  top: 390px;
+  left: 640px;
+  transform: translate(-50%,-50%);
+  color: #e3fff5;
+  font: 750 46px/1 Heebo, sans-serif;
+  letter-spacing: 3px;
+  text-shadow: 0 0 24px #68fbea;
+}
+.retrieval .mail { --ink: #7fdbff; }
+.retrieval .list { --ink: #ffc47c; }
+.retrieval .chat { --ink: #d5b1ff; }
+.retrieval .source {
+  position: absolute;
+  right: 55px;
+  top: 210px;
+  width: 288px;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: 48px auto;
+  align-items: center;
+  justify-content: center;
+  column-gap: 13px;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1.25;
+}
+.source svg {
+  width: 46px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 11px color-mix(in srgb, currentColor 45%, transparent));
+}
+.retrieval .source:nth-child(n+4) { right: auto; left: 55px; }
+.retrieval :is(.source.list,.source.db) { top: 390px; }
+.retrieval :is(.source.chat,.source.manual) { top: 570px; }
+.retrieval .source p {
+  grid-column: 1/-1;
+  color: #edf5f7;
+  font-size: 28px;
+  margin-top: 8px;
+}
+.retrieval[data-phase="0"] .source p { display: none; }
+.retrieval:not([data-phase="0"]) .source:nth-child(n+4) { opacity: .23; }
+.retrieval:is([data-phase="2"],[data-phase="3"]) .hub {
+  transform: translate(-50%,-50%) translateY(-152px) scale(.6);
+}
+.retrieval :is(.bundle,.trip-answer,.rag-name) { display: none; position: absolute; }
+.retrieval[data-phase="2"] .bundle {
+  display: block;
+  top: 360px;
+  left: 405px;
+  width: 466px;
+  border: 2px solid #95f1d1;
+  border-radius: 30px;
+  box-shadow: inset 0 0 36px #73fac014, 0 0 26px #73fac024;
+  padding: 14px 0 22px;
+  font-size: 34px;
+  line-height: 1.6;
+  background: #081519e8;
+}
+.bundle h3 { font-size: 35px; color: var(--mint); }
+.bundle div, .trip-answer span { color: var(--ink); font-weight: 700; }
+.retrieval[data-phase="3"] .trip-answer {
+  display: block;
+  top: 394px;
+  width: 845px;
+  left: 60px;
+  text-align: right;
+  line-height: 1.75;
+  font-size: 43px;
+}
+.retrieval[data-phase="3"] .source:nth-child(n+4),
+.retrieval[data-phase="4"] :is(.sources,h2) { visibility: hidden; }
+.retrieval[data-phase="4"] .hub { transform: translate(-50%,-50%) translate(-300px,-30px) scale(1.48); }
+.retrieval[data-phase="4"] .rag-name {
+  display: block;
+  top: 175px;
+  right: 80px;
+  text-align: right;
+}
+.rag-name h3 { font-size: 120px; color: var(--mint); line-height: 1; }
+.rag-name small { font-size: 30px; color: #a7cace; }
+.retrieval .rag-name p { margin-top: 38px; font-size: 46px; line-height: 1.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .retrieval .hub { transition: transform .95s cubic-bezier(.42,0,.58,1); }
+  .retrieval .source { transition: opacity 1s; }
+  .retrieval.present[data-phase="0"] h2 { animation: arrive .6s both; }
+  .retrieval.present[data-phase="1"] .source p { animation: arrive .52s var(--delay) backwards; }
+  .retrieval .mail { --delay: .95s; }
+  .retrieval .list { --delay: 1.38s; }
+  .retrieval .chat { --delay: 1.81s; }
+  .retrieval .bundle { animation: arrive .55s .42s backwards; }
+  .retrieval .bundle div { animation: gather .65s calc(var(--delay) + .22s) backwards; }
+  .retrieval .trip-answer { animation: arrive .6s .42s backwards; }
+  .retrieval .trip-answer span { animation: trace .65s var(--delay) backwards; }
+  .retrieval .rag-name { animation: arrive .7s .55s backwards; }
+  @keyframes gather { from { opacity: 0; transform: translateX(135px); filter: blur(6px); } }
+  @keyframes trace { from { color: transparent; } 55% { text-shadow: 0 0 24px currentColor; } }
+}

@@ -1,0 +1,72 @@
+.reveal .slides .agent-slide {
+  height: 100%;
+  text-align: center;
+  --gold: #ffd280;
+  --mint: #bcf3d3;
+}
+.agent-slide canvas, .agent-slide .fragment { position:absolute; inset:0; pointer-events:none; }
+.agent-slide :is(h2,p) { margin:0; }
+.agent-slide h2 { font-size:58px; line-height:1.23; }
+.agent-slide em { color:var(--mint); font-style:normal; }
+.agent-slide > :is(h2,div):not(.agent-core,.fragment) { position:absolute; display:none; }
+.agent-slide .agent-core {
+  position:absolute; left:0; top:0;
+  font:750 46px/1 Heebo, sans-serif;
+  color:#e3fff5; letter-spacing:3px;
+  text-shadow:0 0 24px #68fbea;
+}
+.agent-slide[data-stage="0"] > .mission,
+.agent-slide[data-stage="1"] > .gap,
+.agent-slide[data-stage="2"] > .assembly,
+.agent-slide[data-stage="4"] > .launch {
+  display:block; inset:0; padding-top:40px;
+}
+.agent-slide .questions {
+  position:absolute; top:235px; width:100%;
+  font-size:34px; font-weight:550; line-height:1.9;
+}
+.agent-slide .missing {
+  position:absolute; bottom:42px; width:100%;
+  font-size:40px; font-weight:650; line-height:1.32;
+}
+.agent-slide .missing em, .agent-slide .launch em { color:var(--gold); }
+.agent-slide .component {
+  position:absolute; width:430px; top:205px;
+  right:34px; text-align:right; font-size:28px;
+  line-height:1.45; color:#d0e3e5;
+}
+.agent-slide .component b { display:block; font-size:36px; color:var(--gold); }
+.agent-slide :is(.tools,.control) { right:auto; left:34px; text-align:left; }
+.agent-slide :is(.memory,.control) { top:470px; }
+.agent-slide .control { font-size:25px; }
+.agent-slide .goal { --start:.53s; }
+.agent-slide .tools { --start:1.08s; }
+.agent-slide .memory { --start:1.63s; }
+.agent-slide .control { --start:2.18s; }
+.agent-slide[data-stage="3"] > .agent-definition {
+  display:block; top:193px; right:65px; text-align:right;
+}
+.agent-definition h2 { color:var(--gold); font-size:62px; }
+.agent-definition small { color:#b9cfda; font-size:34px; }
+.agent-slide .agent-definition p { margin-top:34px; font-size:38px; line-height:1.5; }
+.agent-slide[data-stage="3"] > .agent-loop { display:block; inset:0; }
+.agent-loop span {
+  position:absolute; transform:translate(-50%,-50%);
+  font-size:28px; font-weight:660; white-space:nowrap;
+  padding:6px 10px; background:#071216; color:var(--gold);
+  border-radius:16px; box-shadow:0 0 20px #071216;
+}
+.agent-loop span:nth-child(1) { left:340px; top:142px; }
+.agent-loop span:nth-child(2) { left:558px; top:360px; }
+.agent-loop span:nth-child(3) { left:340px; top:578px; }
+.agent-loop span:nth-child(4) { left:122px; top:360px; }
+@media (prefers-reduced-motion: no-preference) {
+  .agent-slide.present :is(.mission,.gap h2,.assembly h2,.launch,.agent-definition,.agent-loop) {
+    animation:arrive .6s .48s backwards;
+  }
+  .agent-slide.present .questions p { animation:arrive .55s .55s backwards; }
+  .agent-slide.present .questions p:nth-child(2) { animation-delay:1.25s; }
+  .agent-slide.present .questions p:nth-child(3) { animation-delay:1.95s; }
+  .agent-slide.present .missing { animation:arrive .6s 3.25s backwards; }
+  .agent-slide.present .component { animation:arrive .6s var(--start) backwards; }
+}
