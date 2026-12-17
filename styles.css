@@ -81,39 +81,6 @@ body {
   color: #eef6f2;
 }
 
-.reveal .slides #demo { height: 100%; padding: 0; }
-#demo iframe {
-  display: block;
-  width: 100%;
-  height: calc(100% - 52px);
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  border: 0;
-  background: #050c10;
-}
-#demo nav {
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 22px;
-  border-top: 1px solid #315150;
-  box-sizing: border-box;
-  background: #071417;
-}
-#demo nav :is(a,button) {
-  padding: 5px 12px;
-  border: none;
-  background: transparent;
-  color: #c2d9d8;
-  text-decoration: none;
-  font: 550 20px Heebo, Arial, sans-serif;
-  cursor: pointer;
-}
-#demo nav .demo-next { color: #a6f4d3; font-weight: 750; }
-#demo nav :is(a,button):is(:hover,:focus-visible) { color: #ffd589; }
-
 .reveal.rtl .slides,
 .reveal.rtl .slides :is(h1, h2, h3, h4, h5, h6) {
   font-family: Heebo, Arial, sans-serif;
@@ -324,8 +291,6 @@ body {
   from { background: #10272e; color: #c1d9df; box-shadow: none; font-weight: 550; }
   65% { transform: scale(1.08); }
 }
-
-#demo .public-demo-notice { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: 2rem; text-align: center; pointer-events: none; }
 
 .fullscreen-controls {
   position: fixed;

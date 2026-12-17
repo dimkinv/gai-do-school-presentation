@@ -90,23 +90,10 @@ const deck = new Reveal({
   scrollActivationWidth: null,
   transition: 'none'
 });
-// Load on first entry and keep the same session if we revisit the demo.
-const demo = document.querySelector('#demo');
-const frame = demo.querySelector('iframe');
-function showDemo() {
-  demo.inert = deck.getCurrentSlide() !== demo;
-  if (!demo.inert && frame && !frame.hasAttribute('src') && window === window.top) {
-    frame.src = demo.querySelector('a').href;
-  }
-}
-deck.on('ready', showDemo);
-deck.on('slidechanged', showDemo);
-demo.querySelector('.demo-back').addEventListener('click', () => deck.prev());
-demo.querySelector('.demo-next').addEventListener('click', () => deck.next());
 deck.initialize();
 
 document.querySelector('.reveal').addEventListener('click', event => {
   if (event.defaultPrevented || deck.isOverview() || deck.isPaused()) return;
-  if (event.target.closest('#demo, a, button, input, select, textarea, [contenteditable], .speaker-notes')) return;
+  if (event.target.closest('a, button, input, select, textarea, [contenteditable], .speaker-notes')) return;
   deck.next();
 });

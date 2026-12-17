@@ -1,0 +1,57 @@
+.reveal .slides #ai {
+  height: 100%;
+  padding: 0;
+  text-align: center;
+}
+#ai h2 {
+  margin: 65px 0 36px;
+  font-size: 62px;
+  line-height: 1.25;
+  transition: transform .5s;
+}
+#ai:not(:has(.visible)) h2 { transform: translateY(252px); }
+#ai em, .ai-bridge bdi { color: #bcf3d3; font-style: normal; }
+.ai-scenes { display: flex; justify-content: center; }
+.ai-scenes > .fragment {
+  color: #84ccff;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width .5s, opacity .45s .15s;
+}
+.ai-scenes > .fragment.visible { width: 400px; }
+.ai-scenes > :nth-child(2) { color: #ffcf83; }
+.ai-scenes > :nth-child(3) { color: #c5a2ff; }
+.ai-scenes svg { display: block; width: 320px; height: 200px; margin: auto; }
+.ai-scenes h3 { margin: 12px 0; font-size: 38px; }
+.ai-scenes p { margin: 0; color: #eef6f2; font-size: 32px; line-height: 1.35; }
+.ai-bridge { margin-top: 50px; font-size: 46px; font-weight: 600; }
+.ai-bridge bdi { font-weight: 850; }
+@media (prefers-reduced-motion: no-preference) {
+  #ai.present .visible .ai-track { animation: ai-pick 1s ease-out both; }
+  #ai.present .visible .ai-heart { animation: ai-pick .5s .85s both; }
+  #ai.present .visible .ai-package { animation: ai-convey 1.2s ease-out both; }
+  #ai.present .visible .ai-scan { animation: ai-scan 1s .95s both; }
+  #ai.present .visible .ai-fault { animation: ai-pick .4s 1.75s both; }
+  #ai.present .visible .ai-npc { animation: ai-route 2.6s .45s both; }
+  #ai.present .visible .ai-gem { animation: ai-collect .45s 3s both; }
+  #ai:has(.ai-bridge.visible) + #llm.present h2 { animation: ai-question-in .55s ease-out; }
+}
+.ai-heart, .ai-track, .ai-fault, .ai-gem { transform-box: fill-box; transform-origin: center; }
+@keyframes ai-pick {
+  from { transform: scale(.4); opacity: 0; }
+  75% { transform: scale(1.08); }
+}
+@keyframes ai-convey { from { transform: translateX(142px); } }
+@keyframes ai-scan { 0%, 100% { opacity: 0; } 40%, 75% { opacity: 1; } }
+@keyframes ai-route {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(0,-96px); }
+  75% { transform: translate(200px,-96px); }
+  100% { transform: translate(200px,0); }
+}
+@keyframes ai-collect { to { transform: translateY(-65px) scale(.7); } }
+@keyframes ai-question-in { from { opacity: 0; transform: translateY(36px); } }
+@media (prefers-reduced-motion: reduce) {
+  #ai h2, #ai .fragment { transition: none; }
+}

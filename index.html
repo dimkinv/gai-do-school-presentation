@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>מאיפה מגיעה התשובה?</title>
   <link rel="stylesheet" href="vendor/reveal.js/dist/reveal.css">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="ai.css">
   <link rel="stylesheet" href="model.css">
   <link rel="stylesheet" href="context.css">
   <link rel="stylesheet" href="retrieval.css">
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="engineering.css">
   <script defer src="vendor/reveal.js/dist/reveal.js"></script>
   <script defer src="vendor/reveal.js/plugin/notes/notes.js"></script>
-  <script defer src="presentation.js?v=4"></script>
+  <script defer src="presentation.js?v=5"></script>
   <script type="module" src="opening.js"></script>
   <script type="module" src="about.js?v=5"></script>
   <script type="module" src="model.js"></script>
@@ -90,8 +91,80 @@
           <br><br>ועכשיו בואו נדבר על בינה מלאכותית.
         </div></aside></div>
       </section>
+      <section id="ai" aria-labelledby="ai-question">
+        <h2 id="ai-question">איפה פוגשים <em>בינה מלאכותית</em> חוץ מבצ׳אט?</h2>
+        <aside class="notes"><div dir="rtl">מי פגש היום בינה מלאכותית בלי לכתוב אפילו הודעה אחת? חכו לכמה דוגמאות. אם שמעתם את אותו שיר חמש פעמים, איך האפליקציה תבחר מה להשמיע לכם אחר כך?</div></aside>
+        <div class="ai-scenes">
+          <div class="fragment">
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <g fill="#122b38" stroke="currentColor" stroke-width="2">
+                <rect x="16" y="66" width="64" height="68" rx="12"/>
+                <rect x="240" y="66" width="64" height="68" rx="12"/>
+              </g>
+              <path d="M30 100h36m-29-9v18m10-29v40m10-33v26M254 100h36m-28-18v36m10-30v24m10-19v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              <g class="ai-track">
+                <rect x="96" y="36" width="128" height="128" rx="22" fill="currentColor"/>
+                <circle cx="160" cy="100" r="51" fill="#102636"/>
+                <circle cx="160" cy="100" r="40" fill="none" stroke="#315473" stroke-width="6"/>
+                <path d="M151 82v36l28-18z" fill="currentColor"/>
+              </g>
+              <path class="ai-heart" fill="#ff91aa" d="M215 70C164 36 204 10 215 32C228 10 265 36 215 70Z"/>
+            </svg>
+            <h3>אלגוריתם המלצות</h3>
+            <p>לומד מה שמעתם ומציע<br>שיר שאולי תאהבו.</p>
+            <aside class="notes"><div dir="rtl">אם האפליקציה פשוט משמיעה את השיר הבא ברשימה, זו פעולה אוטומטית. לא כל פעולה אוטומטית היא בינה מלאכותית. כאן האלגוריתם לומד מהבחירות שלכם ומנסה לחזות מה תאהבו. ומה רובוט במפעל יכול לזהות בעזרת מצלמה?</div></aside>
+          </div>
+          <div class="fragment">
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect x="16" y="155" width="288" height="26" rx="13" fill="#26343e" stroke="#8fa9b8" stroke-width="2"/>
+              <path d="M32 168H300" stroke="#8fa9b8" stroke-width="10" stroke-dasharray="1 24" stroke-linecap="round"/>
+              <g class="ai-package">
+                <rect x="161" y="95" width="64" height="59" rx="4" fill="#eab265"/>
+                <path d="M186 95h14v20h-14z" fill="#fff0bb"/>
+                <path d="M225 107l-20 20 4 6-14 11" fill="none" stroke="#582a2a" stroke-width="5"/>
+              </g>
+              <path d="M59 143L95 38 193 56" fill="none" stroke="currentColor" stroke-width="23" stroke-linejoin="round"/>
+              <path d="M24 155l10-25h50l10 25" fill="#8198aa"/>
+              <circle cx="95" cy="38" r="18" fill="#223547" stroke="currentColor" stroke-width="7"/>
+              <rect x="169" y="43" width="48" height="32" rx="9" fill="#334958" stroke="currentColor" stroke-width="4"/>
+              <circle cx="193" cy="59" r="8" fill="#8dfbee"/>
+              <path class="ai-scan" d="M193 72l-41 83h82z" fill="#70ffee55"/>
+              <g class="ai-fault" fill="none" stroke="#ff8085" stroke-width="5" stroke-linecap="round">
+                <circle cx="210" cy="128" r="24"/>
+                <path d="M228 110l33-33m6-28v13m0 9v1"/>
+              </g>
+            </svg>
+            <h3>רובוט במפעל</h3>
+            <p>מצלם קופסאות ומזהה<br>איזו מהן פגומה.</p>
+            <aside class="notes"><div dir="rtl">מה ראיתם על הקופסה? הרובוט למד מתמונות של קופסאות תקינות ופגומות לזהות נזק גם בקופסה חדשה. עכשיו דמיינו משחק. בין הדמות לאוצר יש קיר. מה היא תעשה?</div></aside>
+          </div>
+          <div class="fragment">
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <path d="M60 142V46H260V142" stroke="currentColor" stroke-width="4" fill="none" stroke-dasharray="6 9"/>
+              <path d="M122 180V87h76v93" fill="#31425a" stroke="#849db7" stroke-width="5"/>
+              <path d="M122 118h76m-76 31h76m-38-62v31m0 31v31m-20-62v31m40-31v31" stroke="#182a40" stroke-width="5"/>
+              <g class="ai-gem">
+                <path d="M260 111l21 29-21 29-21-29z" fill="#9fffdc"/>
+                <path d="M260 111v58l21-29z" fill="#35bead"/>
+              </g>
+              <g class="ai-npc" fill="currentColor">
+                <path d="M44 118h32v6h6v30h-6v12H65v-8H55v8H44v-12h-6v-30h6z"/>
+                <path d="M48 130h32v15H48z" fill="#1c203d"/>
+                <path d="M56 133h5v8h-5zm13 0h5v8h-5z" fill="white"/>
+              </g>
+            </svg>
+            <h3>דמות במשחק (<bdi>NPC</bdi>)</h3>
+            <p>מתכננת איך לעקוף קיר<br>כדי להגיע לאוצר.</p>
+            <aside class="notes"><div dir="rtl">אף שחקן לא מזיז את הדמות הזאת. המשחק מחשב עבורה מסלול לפי המכשולים במפה. תכנון כזה הוא דוגמה לבינה מלאכותית במשחקים. איזו משימה יש לבינה המלאכותית כשאנחנו כותבים לה בצ׳אט?</div></aside>
+          </div>
+        </div>
+        <div class="fragment ai-bridge">
+          <bdi>LLM</bdi> הוא סוג של בינה מלאכותית שעובד עם שפה.
+          <aside class="notes"><div dir="rtl">ראינו חיזוי, זיהוי ותכנון. עכשיו נתמקד במודל שפה גדול, או <bdi>LLM</bdi>. איך לדעתכם הוא בוחר את המילה הבאה בתשובה? חכו לכמה ניחושים לפני ההדגמה.</div></aside>
+        </div>
+      </section>
       <section id="llm" class="discussion-slide" aria-labelledby="model-question">
-        <h2 id="model-question">מה זה לדעתכם <bdi dir="ltr">LLM</bdi>?</h2>
+        <h2 id="model-question">אז איך עובד <bdi dir="ltr">LLM</bdi>?</h2>
         <div class="fragment model-answer">
           <div class="definition">
             <h3>מודל שפה גדול</h3>
@@ -474,7 +547,7 @@
         <div class="fragment"><aside class="notes"><div dir="rtl">
           <b>חזרה למודל · לבדוק את התשובה</b><br>
           המודל קיבל את השאלה ואת המידע שמצאנו וניסח תשובה. מי יכול להראות על המסלול מאיפה הגיע כל פרט? מה היינו עונים אילו פספסנו את העדכון?
-          <br>עד עכשיו ראינו הדמיה. רוצים לנסות את זה על ספר אמיתי ולבדוק יחד באיזה קטע בספר נמצאת התשובה?
+          <br>עד עכשיו ראינו הדמיה. עכשיו נראה איך אותו רעיון מחבר בין דמויות ואירועים בספר אמיתי ומצביע על מקור התשובה.
         </div></aside></div>
       </section>
       <section id="book" aria-label="גאי־דו · מסיפור לגרף ידע">
@@ -542,23 +615,9 @@
           <aside class="notes"><div dir="rtl">
             <b>לעקוב אחרי הקו הזהוב</b><br>
             מהחללית הגענו למרוץ, ומהמרוץ דרך התפקיד ״נווטת״ הגענו לאליסה. המערכת גם שמרה איפה מצאה את הקשר הזה בספר.<br>
-            ראינו רק כמה קשרים שבחרתי מתוך הספר. בואו נפתח את המפה המלאה וננסה שאלה משלכם.
+            ראינו איך קשרים בספר מובילים לתשובה ולמקור שלה. אם בינה מלאכותית יודעת לעשות כל כך הרבה, מה נשאר לי לעשות בעבודה?
           </div></aside>
         </div>
-      </section>
-      <section id="demo" aria-label="גאי־דו · הדגמה חיה">
-        <div class="public-demo-notice" dir="rtl"><h2>מפת הספר גאי־דו</h2><p>ההדגמה החיה זמינה בזמן המצגת ואינה כלולה בגרסה הציבורית.</p></div>
-        <nav aria-label="ניווט בהדגמה">
-          <button type="button" class="demo-back">→ חזרה לשקופית</button>
-
-          <button type="button" class="demo-next">המשך למצגת ←</button>
-        </nav>
-        <aside class="notes"><div dir="rtl">
-          <b>מהמפה לשיחה עם הספר</b><br>
-          חפשו את גאי־דו במפה. איזה קשר כדאי לבדוק קודם? עברו ל״שיחה עם הספר״ ובקשו שאלה מהכיתה. אם צריך, נסו ״מי בנה את גאי־דו וכמה זמן נמשכה הבנייה?״<br>
-          נסו את אותה השאלה בלי גישה לספר ועם גישה לספר. פתחו את המקורות שמצא הסוכן ובדקו יחד מה תומך בכל פרט בתשובה. לשאלת הבנייה, ראו ״בניית גאי־דו״, עמ׳ 5.<br>
-          לסיום לחצו על ״המשך למצגת״. אם הבינה המלאכותית יודעת לעשות כל כך הרבה, מה נשאר לי לעשות בעבודה?
-        </div></aside>
       </section>
       <section id="engineering" data-step="0" aria-label="למה צריך מהנדסים?">
         <canvas aria-hidden="true"></canvas>
