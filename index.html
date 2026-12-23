@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="ai.css">
   <link rel="stylesheet" href="model.css">
-  <link rel="stylesheet" href="context.css">
+  <link rel="stylesheet" href="context.css?v=3">
   <link rel="stylesheet" href="retrieval.css">
   <link rel="stylesheet" href="capacity.css">
   <link rel="stylesheet" href="graph.css?v=2">
@@ -261,7 +261,10 @@
       <section id="context" class="context-slide" aria-labelledby="location-question">
         <div class="context-input">
           <h2 id="location-question">איפה הייתי <em>אתמול</em>?</h2>
-          <p class="clue">אתמול טיילתי <mark>ביער</mark>.</p>
+          <div class="clue">
+            <h3>מתוך היומן שלי</h3>
+            <p>אתמול התעוררתי לפני השעון. הכנתי שני כריכים ולקחתי את המצלמה הישנה שלי, כי הבטחתי לאחותי שאשלח לה תמונה יפה. כל הבוקר <mark>טיילתי ביער</mark>. בדיוק כשלחצתי על הכפתור, הציפור שחיכיתי לצלם פרשה כנפיים. בערב אחותי הסתכלה בתמונה ושאלה למה שלחתי לה צילום של ענף ריק.</p>
+          </div>
         </div>
         <div class="reply" aria-live="polite">
           <p class="unknown"><span aria-hidden="true">✦</span> אין לי מספיק מידע כדי לדעת.</p>
@@ -269,7 +272,7 @@
         </div>
         <div class="meaning">
           <h3>הקשר <bdi dir="ltr">(Context)</bdi></h3>
-          <p>המידע שהמודל רואה בזמן שהוא עונה.</p>
+          <p>השאלה וכל המידע שהמודל מקבל יחד איתה.</p>
         </div>
         <aside class="notes"><div dir="rtl">
           <b>השאלה · לתת לכיתה לנחש</b><br>
@@ -282,17 +285,17 @@
         </div></aside></div>
         <div class="fragment" data-reveal="clue"><aside class="notes"><div dir="rtl">
           <b>הרמז · לתת לכיתה לקרוא בשקט</b><br>
-          נניח שמצאנו משפט שכתבתי אתמול ביומן. נשאל שוב בדיוק את אותה שאלה. מה תענו עכשיו? איזו מילה גילתה לכם איפה טיילתי?
-          <br>לחכות שיצביעו על המילה לפני הלחיצה.
+          נניח שמצאנו עמוד שכתבתי אתמול ביומן. נשאל שוב בדיוק את אותה שאלה. מה תענו עכשיו? אילו שתי מילים עזרו לכם לענות?
+          <br>לחכות שיצביעו על שתי המילים לפני הלחיצה.
         </div></aside></div>
         <div class="fragment" data-reveal="answer"><aside class="notes"><div dir="rtl">
           <b>התשובה החדשה · לעקוב אחרי האור</b><br>
-          מה השתנה בין הפעם הראשונה לשנייה? המודל נשאר אותו מודל, והשאלה נשארה אותה שאלה. הפעם הראינו לו גם את המשפט מהיומן.
+          מה השתנה בין הפעם הראשונה לשנייה? המודל נשאר אותו מודל, והשאלה נשארה אותה שאלה. הפעם הראינו לו גם את הקטע מהיומן.
         </div></aside></div>
         <div class="fragment" data-reveal="context"><aside class="notes"><div dir="rtl">
           <b>הקשר · להצביע על המסגרת</b><br>
           מה נמצא בתוך המסגרת? השאלה שלנו והקטע מהיומן. לכל המידע שעומד לרשות המודל כשהוא עונה קוראים הקשר.
-          <br>הפעם העתקנו את המשפט בעצמנו. מה קורה כשאנחנו אפילו לא יודעים איפה לחפש אותו?
+          <br>הפעם העתקנו את הקטע בעצמנו. מה קורה כשאנחנו אפילו לא יודעים איפה לחפש אותו?
         </div></aside></div>
       </section>
       <section id="rag" class="retrieval" aria-labelledby="trip" data-phase="0">

@@ -17,12 +17,16 @@
 .context-slide h2 { font-size: 76px; line-height: 1.3; }
 .context-slide em { font-style: normal; color: var(--mint); }
 .context-slide .clue {
-  margin-top: 30px;
-  font-size: 43px;
+  max-width: 890px;
+  margin: 20px auto 0;
+  text-align: right;
+  font-size: 24px;
   line-height: 1.5;
   color: #d4e5e6;
 }
+.context-slide .clue h3 { font-size: 22px; color: var(--mint); margin-bottom: 6px; }
 .context-slide mark {
+  white-space: nowrap;
   position: relative;
   color: inherit;
   background: transparent;
@@ -60,10 +64,10 @@
   box-shadow: inset 0 0 48px #73fac013, 0 0 30px #73fac01f;
 }
 .context-slide:has([data-reveal="context"].visible) .reply {
-  top: 365px;
+  top: 418px;
   transform: scale(.84);
 }
-.context-slide .meaning { position: absolute; inset: 480px 0 auto; }
+.context-slide .meaning { position: absolute; inset: 525px 0 auto; }
 .meaning h3 { color: var(--mint); font-size: 62px; }
 .meaning p { font-size: 42px; }
 
