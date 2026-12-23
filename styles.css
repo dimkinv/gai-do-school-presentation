@@ -100,8 +100,13 @@ body {
   color: #f2f8f5;
 }
 
+.reveal .title-slide .lecture-subtitle {
+  margin: 26px 0 0;
+  font-size: 48px;
+  color: #d4e5e6;
+}
+
 .title-slide h1 span {
-  display: block;
   color: #bcf3d3;
 }
 

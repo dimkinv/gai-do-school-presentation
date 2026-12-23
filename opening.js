@@ -6,10 +6,10 @@ const game = slide.classList.contains('challenge');
 const clock = slide.querySelector('.clock');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const words = game ? [
-  'באיזה חדר נפגש<br><strong>חוג הרובוטיקה?</strong>',
-  'באיזה חדר נפגש <strong>חוג הרובוטיקה?</strong>',
+  'באיזו כיתה מתקיים<br><strong>שיעור הפיזיקה?</strong>',
+  'באיזו כיתה מתקיים <strong>שיעור הפיזיקה?</strong>',
   '<em>מי מצא את התשובה?</em>',
-  'באיזה חדר נפגש <strong>חוג הרובוטיקה?</strong>',
+  'באיזו כיתה מתקיים <strong>שיעור הפיזיקה?</strong>',
   'עכשיו דמיינו שיש כאן<br><strong>מיליון מסמכים.</strong><small>והתשובה מסתתרת איפשהו ביניהם.</small>',
   'איך מוצאים <em>אותה?</em>',
   'זה בדיוק <em>האתגר שלי בעבודה.</em><small>ללמד בינה מלאכותית למצוא את התשובה הנכונה<br>בתוך כמויות עצומות של מידע.</small>'
@@ -28,10 +28,10 @@ if (game) {
     'שיעור הערבית','חוג הפיסול','חוג האנימציה','חוג הגיטרה','חוג האלקטרוניקה'];
   for (let i=0; i<100; i++) {
     const line = document.createElement('span');
-    line.textContent = activities[(i*7 + Math.floor(i/20)*3)%20] + ' בחדר ' + (10+i*37%89);
+    line.textContent = activities[(i*7 + Math.floor(i/20)*3)%20] + ' בכיתה ' + (10+i*37%89);
     if (i===68) {
       line.className = 'match';
-      line.textContent = 'חוג הרובוטיקה בחדר 17';
+      line.textContent = 'שיעור הפיזיקה בכיתה 17';
     }
     wall.append(line);
   }
