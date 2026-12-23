@@ -1,0 +1,39 @@
+/* Reveal centers a 1280 x 720 stage. A 4:3 screen leaves 120 units
+   above and below it. Keep the shared canvas coordinates and use that space. */
+#opening.challenge:is([data-step="1"],[data-step="3"]) h2,
+#opening[data-step="1"] .clock { top:-48px; }
+#opening .notices {
+  inset:12px 32px -94px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:repeat(25,1fr);
+  font-size:25px;
+  line-height:1.24;
+  /* Notice 69 sits in the rightmost column of row 18. */
+  transform-origin:87.5% 70%;
+}
+#opening[data-step="3"] .notices { transform:translate(-37.5%,-20%) scale(3); }
+#opening[data-step="4"] .notices { transform:translate(-37.5%,-20%) scale(.04); }
+
+.context-slide:has([data-reveal="clue"].visible) .context-input {
+  inset:-50px 65px auto;
+  padding:30px 28px;
+}
+.context-slide .clue { max-width:980px; font-size:32px; line-height:1.52; }
+.context-slide .clue h3 { font-size:26px; }
+.context-slide:has([data-reveal="context"].visible) .context-input { transform:none; }
+.context-slide:has([data-reveal="clue"].visible) .reply { top:500px; }
+.context-slide:has([data-reveal="context"].visible) .reply { transform:none; }
+.context-slide .meaning { top:626px; }
+
+.knowledge[data-stage="2"] .trip-note { top:-28px; }
+.knowledge .concept { font-size:38px; }
+.knowledge .relation { font-size:32px; }
+.knowledge .map-key strong { font-size:42px; }
+.journey { --caption-scale:1.2; }
+.journey #journey-question { top:-58px; font-size:50px; }
+.journey .source-note h3 { font-size:39px; }
+.journey .source-note p { font-size:35px; }
+.journey .journey-cue,.journey .journey-answer { bottom:-54px; }
+.journey .journey-cue { font-size:38px; }
+#human-design .closing-title { margin-top:-36px; }
+#human-design .graph-comment { font-size:39px; }

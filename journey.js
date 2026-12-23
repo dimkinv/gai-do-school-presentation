@@ -27,7 +27,9 @@ const width=910, height=550;
 const camera=new PerspectiveCamera(46,width/height,5,3000);
 // Preserve the slide's coordinates while drawing into any letterbox space too.
 let padX=0, padY=0;
+let captionScale=1;
 function fitBackground(){
+  captionScale=parseFloat(getComputedStyle(slide).getPropertyValue("--caption-scale")) || 1;
   const viewport=deck.getRevealElement();
   const scale=deck.getScale();
   padX=Math.max(0,Math.ceil((viewport.clientWidth/scale-1280)/2));
@@ -163,6 +165,7 @@ function write(value,x,y,size,color) {
   ctx.fillText(value,x,y);
 }
 function caption(value,x,y,color=gold,font=26) {
+  font *= captionScale;
   ctx.save();
   ctx.globalAlpha=1;
   ctx.font=`650 ${font}px Heebo, Arial,sans-serif`;
