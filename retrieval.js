@@ -12,7 +12,11 @@ const sources = [...slide.querySelectorAll('.source')].map((element,i) => ({
   x: i<3 ? 933 : 347,
   y: 210 + i%3*180
 }));
-const poses = [[640,390,130],[640,390,130],[640,238,78],[640,238,78],[340,360,192]];
+const layout = getComputedStyle(slide);
+const modelX = parseFloat(layout.getPropertyValue('--model-x')) || 640;
+const bundleWidth = parseFloat(layout.getPropertyValue('--context-width')) || 466;
+const bundleEntryX = modelX + bundleWidth / 2 - 23;
+const poses = [[modelX,390,130],[modelX,390,130],[modelX,238,78],[modelX,238,78],[340,360,192]];
 const clamp = x => Math.min(1,Math.max(0,x));
 const smooth = x => clamp(x)**2*(3-2*clamp(x));
 const mix = (a,b,f) => a+(b-a)*f;
@@ -63,7 +67,7 @@ function render(phase,from,t,still) {
     }
   }
   if (phase===2) {
-    route(640,360,x,y+r,0,mint,(t-2.48)/.6,.35);
+    route(modelX,360,x,y+r,0,mint,(t-2.48)/.6,.35);
   }
   sources.forEach(({color,x:u,y:w,answer},i)=>{
     const side = i<3 ? 1 : -1;
@@ -74,7 +78,7 @@ function render(phase,from,t,still) {
         i===5 ? -1 : f, i===5 ? .07 : .26);
       if (phase===1 && i<3) glow(u+135,w,148,color,Math.max(0,1-Math.abs(f-1))*.24);
     } else if (phase===2 && i<3) {
-      route(u,w,850,455+54*i,32,color,(t-.24-delay)/.96,.32);
+      route(u,w,bundleEntryX,455+54*i,32,color,(t-.24-delay)/.96,.32);
     } else if (phase===3 && answer && t<3.2) {
       // Follow the answer spans even when the presentation is resized.
       const rect=answer.getBoundingClientRect(), box=slide.getBoundingClientRect();

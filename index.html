@@ -15,21 +15,54 @@
   <link rel="stylesheet" href="graph.css?v=2">
   <link rel="stylesheet" href="agent.css">
   <link rel="stylesheet" href="journey.css?v=2">
-  <link rel="stylesheet" href="book.css">
-  <link rel="stylesheet" href="engineering.css">
   <script defer src="vendor/reveal.js/dist/reveal.js"></script>
   <script defer src="vendor/reveal.js/plugin/notes/notes.js"></script>
   <script defer src="presentation.js?v=5"></script>
   <script type="module" src="opening.js"></script>
   <script type="module" src="about.js?v=5"></script>
   <script type="module" src="model.js"></script>
-  <script type="module" src="retrieval.js"></script>
+  <script type="module" src="retrieval.js?v=2"></script>
   <script type="module" src="capacity.js"></script>
   <script type="module" src="graph.js?v=7"></script>
-  <script type="module" src="agent.js?v=2"></script>
-  <script type="module" src="journey.js?v=2"></script>
-  <script type="module" src="book.js"></script>
-  <script type="module" src="engineering.js"></script>
+  <script type="module" src="agent.js?v=3"></script>
+  <script type="module" src="journey.js?v=5"></script>
+<style>
+    /* Reserve clue space so each source heading stays in place during reveals. */
+    .retrieval[data-phase="0"] .source p { display:block; visibility:hidden; }
+    .retrieval { --model-x:440px; --context-width:640px; }
+    .retrieval:not([data-phase="4"]) .hub { left:var(--model-x); }
+    .retrieval[data-phase="2"] .bundle { left:calc(var(--model-x) - var(--context-width) / 2); width:var(--context-width); }
+    .retrieval[data-phase="3"] .trip-answer { left:72px; width:736px; text-align:center; }
+    .knowledge .map-key { inset:0; pointer-events:none; }
+    .map-key strong { position:absolute; transform:translateX(-50%); }
+    .map-key .node-label { left:640px; top:465px; }
+    .map-key .edge-label { left:850px; top:365px; }
+    .quest-map { position:absolute; width:490px; left:195px; top:535px; color:#ffd29b; }
+    .retrieval:not([data-phase="0"]) .quest-map { display:none; }
+    .quest-map text { font:600 21px Heebo,sans-serif; fill:#f1debe; }
+    #human-design, #stem { height:100%; }
+    #human-design canvas { position:absolute; max-width:none; max-height:none; pointer-events:none; }
+    .closing-title { position:relative; margin:35px auto 0; font-size:56px; line-height:1.25; }
+    .graph-comment { position:absolute; top:215px; right:30px; width:350px; text-align:right; font-size:34px; line-height:1.45; }
+    .graph-comment strong { color:#ffd280; }
+    #stem .closing-title { margin-top:78px; }
+    .stem-examples { position:absolute; inset:228px 54px auto; display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
+    .stem-examples article { border-top:3px solid var(--accent); padding:27px 21px; background:linear-gradient(#14282eaa,transparent); text-align:right; }
+    .stem-examples h3 { font-size:38px; color:var(--accent); margin:12px 0; }
+    .stem-examples p { margin:0; font-size:31px; line-height:1.48; }
+    .stem-examples .illustration { font-size:54px; line-height:1; }
+    #thanks { height:720px; isolation:isolate; background:radial-gradient(ellipse at 26% 50%,#483a752e,transparent 48%); }
+    #thanks .constellation { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    #thanks .farewell { position:absolute; right:92px; top:230px; text-align:right; }
+    #thanks h2 { margin:0; font-size:120px; line-height:1.2; color:#e6fff7; }
+    #thanks p { margin:12px 5px 0; font-size:44px; color:#bca7eb; }
+    #thanks .qr { position:absolute; left:160px; top:193px; width:324px; padding:20px; margin:0; background:white; border-radius:24px; box-shadow:0 0 0 1px #c5aaff,0 0 55px #a076ff36; }
+    #thanks .qr img { display:block; width:100%; height:auto; max-width:none; max-height:none; margin:0; }
+    @media (prefers-reduced-motion:no-preference) {
+      #thanks.present .signal { stroke-dasharray:6 570; animation:closing-signal 6s linear infinite; }
+      @keyframes closing-signal { to { stroke-dashoffset:576; } }
+    }
+  </style>
 </head>
 <body>
   <div class="fullscreen-controls">
@@ -264,79 +297,46 @@
       </section>
       <section id="rag" class="retrieval" aria-labelledby="trip" data-phase="0">
         <canvas width="1280" height="720" aria-hidden="true"></canvas>
-        <h2 id="trip">מתי נפגשים לטיול השנתי <span>ומה צריך להביא?</span></h2>
+        <svg class="quest-map" viewBox="0 0 490 138" role="img" aria-label="מפת המשחק: מערה, טחנה ומגדל שעון">
+          <rect x="2" y="2" width="486" height="133" rx="18" fill="#161b1b" stroke="#806d50"/>
+          <path d="M76 81 Q136 59 157 76 T243 77 T334 80 T410 74" fill="none" stroke="#a99168" stroke-dasharray="3 6"/>
+          <g fill="#232e30" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+            <path d="M40 78 64 32 78 24 115 78H89Q78 41 66 78Z"/>
+            <path d="M228 80 234 49 253 49 261 80Z M244 48l-22-20 -6 8 28 12 18-23 7 7-25 16 18 20 6-6-24-14-19 17-5-6Z"/>
+            <path d="M390 80V33h33v47z M384 33l22-20 22 20Z"/><circle cx="406" cy="48" r="9"/><path d="M406 41v7l5 3"/>
+          </g><g text-anchor="middle"><text x="76" y="110">המערה</text><text x="244" y="110">הטחנה</text><text x="406" y="110">מגדל השעון</text></g>
+        </svg>
+        <h2 id="trip">איפה מסתתר המפתח שפותח את <span>חדר האוצר?</span></h2>
         <div class="hub" dir="ltr">LLM</div>
         <div class="sources">
           <div class="source mail">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="5"/><path d="m6 13 18 14 18-14"/></svg>
-            <b>מייל מהמורה</b><p>נפגשים ביום שלישי<br>בשעה <bdi>07:30</bdi>.</p>
+            <b>מדריך המשחק</b><p>חדר האוצר נפתח רק<br>בעזרת מפתח הירח.</p>
           </div>
           <div class="source list">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h19l9 9v29H10z M28 5v11h10 M17 24h14 M17 32h11"/></svg>
-            <b>דף הכנה לטיול</b><p>צריך להביא כובע<br>ו־3 ליטרים של מים.</p>
+            <b>יומן שומרת האוצר</b><p>החבאתי את מפתח הירח<br>במערה.</p>
           </div>
           <div class="source chat">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 6h26q6 0 6 6v17q0 6-6 6H23l-12 8v-8q-6 0-6-6V12q0-6 6-6Z M14 17h20 M14 25h12"/></svg>
-            <b>הודעה מהמורה</b><p>עדכון! שעת המפגש<br>נדחתה ל־<bdi>08:00</bdi>.</p>
-          </div>
-          <div class="source web">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="9" ry="19"/><path d="M5 24h38 M9 13h30 M9 35h30"/></svg>
-            <b>אתרי אינטרנט</b>
-          </div>
-          <div class="source db">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="17" ry="6"/><path d="M7 11v26a17 6 0 0 0 34 0V11 M7 24a17 6 0 0 0 34 0"/></svg>
-            <b>מאגרי מידע</b>
-          </div>
-          <div class="source manual">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="10" width="42" height="28" rx="4"/><path d="M10 18h2m5 0h2m5 0h2m5 0h2m5 0h1M10 24h2m5 0h2m5 0h2m5 0h2m5 0h1M15 31h18"/></svg>
-            <b>טקסט שהוספנו</b>
+            <b>דף חדש ביומן</b><p>המערה הוצפה! העברתי את מפתח הירח למגדל השעון.</p>
           </div>
         </div>
         <div class="bundle">
           <h3>הקשר</h3>
-          <div class="mail">יום שלישי · <bdi>07:30</bdi></div>
-          <div class="list">כובע ו־3 ליטרים של מים</div>
-          <div class="chat">שעה חדשה · <bdi>08:00</bdi></div>
+          <div class="mail">דרוש מפתח הירח</div><div class="list">מחבוא קודם · המערה</div><div class="chat">מחבוא חדש · מגדל השעון</div>
         </div>
-        <div class="trip-answer">
-          נפגשים <span class="mail">ביום שלישי</span> <span class="chat">בשעה <bdi>08:00</bdi>.</span><br>
-          צריך להביא <span class="list">כובע ו־3 ליטרים של מים.</span>
-        </div>
-        <div class="rag-name">
-          <h3 dir="ltr">RAG</h3>
-          <small dir="ltr">Retrieval-Augmented Generation</small>
-          <p>קודם מחפשים מידע מתאים,<br>ואז משתמשים בו כדי לענות.</p>
-        </div>
-        <aside class="notes"><div dir="rtl">
-          <b>השאלה · לחכות להצעות</b><br>
-          דמיינו שמחר הטיול, והקבוצה של הכיתה מלאה במאות הודעות. איפה הייתם מחפשים את השעה ואת רשימת הציוד?
-          <br>כמו ביומן, אפשר להדביק טקסט בעצמנו. הפעם חיברנו מראש את המערכת לכמה מקורות כדי שתוכל לחפש בשבילנו.
-        </div></aside>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>החיפוש · לתת לשלושת הקטעים להופיע</b><br>
-          המערכת מחפשת במקורות שיש לה גישה אליהם. מה מצאנו? יש פה שתי שעות שונות! איזו מהן הייתם כותבים ביומן? איך ידעתם?
-          <br>למרצה בלבד · זו הדמיה. אפשר לחבר כלים דרך MCP או לפנות לשירות דרך API. אין צורך ללמד את המונחים בכיתה.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>איסוף הרמזים · לעקוב אחרי הצבעים</b><br>
-          מתוך כל ההודעות והמסמכים, המערכת מעבירה למודל רק את הקטעים שמצאה ושקשורים לשאלה. הם מצטרפים לשאלה בהקשר.
-          <br>אם ההודעה מעדכנת את השעה, למה עדיין צריך את המייל? לחכות שיזהו את היום.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>התשובה · לבקש מהכיתה לבדוק אותה</b><br>
-          מאיפה הגיע יום שלישי? ומה לגבי שמונה בבוקר? שימו לב למילה ״נדחתה״. היא אומרת לנו שהשעה השתנתה. אפשר לחזור למקורות ולבדוק גם את רשימת הציוד.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>השם · לעבור לשאלת הכמות</b><br>
-          לשיטה שבה המערכת מחפשת מידע ומשתמשת במה שמצאה כדי לנסח תשובה קוראים RAG. מספיק לזכור את הרעיון.
-          <br>בעבודה שלי יש המון מסמכים והודעות של חברה שלמה. למה בכלל לחפש? למה שלא ניתן למודל את הכול בכל פעם? לעצור ולשמוע רעיונות.
-        </div></aside></div>
+        <div class="trip-answer"><span class="mail">מפתח הירח</span> היה <span class="list">במערה.</span><br>עכשיו הוא <span class="chat">במגדל השעון.</span></div>
+        <aside class="notes"><div dir="rtl">הדלת נעולה. במפה יש מערה, טחנה ומגדל שעון. לאן תלכו? איזה מידע חסר לכם כדי לבחור?</div></aside>
+        <div class="fragment"><aside class="notes"><div dir="rtl">קראו את המדריך ואת שני הדפים מהיומן. איזו מילה מסבירה למה יש שני מחבואים?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">המערכת אוספת את שלושת הקטעים להקשר. מה מוסיף כל אחד מהם?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">נסו להסביר לחבר למה כדאי ללכת למגדל גם אם ביומן כתוב מערה.</div></aside></div>
       </section>
       <section id="context-window" class="capacity" aria-labelledby="everything" data-phase="0">
         <canvas aria-hidden="true"></canvas>
         <div class="core-label" dir="ltr">LLM</div>
         <div class="capacity-meter" dir="ltr" aria-hidden="true">0%</div>
-        <h2 id="everything">אז למה שלא ניתן למודל<br><span>את כל האינטרנט</span><br>בבת אחת?</h2>
+        <h2 id="everything">אז למה שלא ניתן למודל<br><span>את כל המידע בעולם</span><br>בבת אחת?</h2>
         <div class="limit">
           <h3>חלון ההקשר</h3>
           <small dir="ltr">Context Window</small>
@@ -345,7 +345,7 @@
         <h3 class="find-clue">אז איך מוצאים את <span>המידע הנכון</span> מתוך כל זה?</h3>
         <aside class="notes"><div dir="rtl">
           <b>ניסוי מחשבתי · לתת לכיתה להציע פתרונות</b><br>
-          בטיול חיפשנו שלושה קטעים. למה בכלל להתאמץ? מה יקרה אם ננסה להכניס את כל האינטרנט לשאלה אחת?
+          במשחק חיפשנו שלושה קטעים. למה בכלל להתאמץ? מה יקרה אם ננסה להכניס את כל המידע בעולם לשאלה אחת?
           <br>חשוב להבחין בין גישה למידע לבין מה שהמודל רואה עכשיו. חיבור לאינטרנט מאפשר למערכת לחפש בדפים. החיבור עצמו לא מכניס את כל האינטרנט להקשר. בניסוי שלנו ננסה בכוונה להכניס הכול בבת אחת.
         </div></aside>
         <div class="fragment"><aside class="notes"><div dir="rtl">
@@ -365,24 +365,24 @@
         <div class="fragment"><aside class="notes"><div dir="rtl">
           <b>האתגר בעבודה שלי · לעצור לרעיונות</b><br>
           בחברה יש המון מסמכים, מיילים והודעות. אם הייתם צריכים לבחור רק כמה מהם בשביל השאלה שלכם, מאיפה הייתם מתחילים?
-          <br>בטיול, איך היינו מגיעים מהמייל הישן להודעה שמעדכנת את השעה? אילו קשרים יש ביניהם? מכאן נעבור למפה שמחברת בין פרטי מידע.
+          <br>איך היינו מגיעים מחדר האוצר לדף החדש ביומן? אילו קשרים יש ביניהם? מכאן נעבור למפה שמחברת בין פרטי מידע.
         </div></aside></div>
       </section>
       <section id="knowledge-graph" class="knowledge" data-stage="1" aria-label="ממסמך לגרף ידע">
         <canvas aria-hidden="true"></canvas>
         <article class="trip-note">
-          <header>הודעה מבית הספר</header>
-          <p><span>המורה דנה</span> מארגנת את <span>הטיול השנתי</span> ל<span>ירושלים</span>.</p>
+          <header>מתוך מדריך המשחק</header>
+          <p><span>חדר האוצר</span> נפתח בעזרת <span>מפתח הירח</span> שעליו חרוט <span>סהר</span>.</p>
         </article>
         <div class="example-map">
-          <div class="concept teacher"><b>המורה דנה</b></div>
-          <div class="relation organizes">מארגנת את</div>
-          <div class="concept event"><b>הטיול השנתי</b></div>
-          <div class="relation destination">היעד שלו הוא</div>
-          <div class="concept city"><b>ירושלים</b></div>
+          <div class="concept teacher"><b>חדר האוצר</b></div>
+          <div class="relation organizes">נפתח בעזרת</div>
+          <div class="concept event"><b>מפתח הירח</b></div>
+          <div class="relation destination">חרוט עליו</div>
+          <div class="concept city"><b>סהר</b></div>
           <div class="map-key">
-            <p><strong>צומת</strong> אדם, אירוע, מקום או נושא</p>
-            <p><strong>קשר</strong> איך שני דברים קשורים זה לזה</p>
+            <strong class="node-label">צומת</strong>
+            <strong class="edge-label">קשר</strong>
           </div>
         </div>
         <h2 class="recall"></h2>
@@ -391,30 +391,11 @@
           <small dir="ltr">Knowledge Graph</small>
           <p>מפה של פרטי מידע<br>והקשרים ביניהם.</p>
         </div>
-        <aside class="notes"><div dir="rtl">
-          <b>הודעה אחת · לעצור לפני החשיפה</b><br>
-          בעבודה שלי אנחנו קודם כול עושים סדר במידע. בואו נראה איך זה עובד עם הודעה אחת מבית הספר.<br>
-          על מי מדובר? מה היא עושה? לאן נוסעים? תנו לי שלושה דברים שהייתם מסמנים במשפט. איזו מילה מספרת לנו מה הקשר בין דנה לטיול?
-        </div></aside>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>מהמילים למפה · לקרוא מימין לשמאל</b><br>
-          דנה מארגנת את הטיול, והיעד שלו הוא ירושלים. לכל עיגול כזה קוראים צומת. הקו מחבר בין שני צמתים, והמילים שעליו מסבירות מה הקשר ביניהם.
-          <br>איזה עוד קשר אפשר להוסיף מהמידע שכבר מצאנו על הטיול? למשל, הטיול מתקיים ביום שלישי.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>עוד מסמכים · להצביע על הקבוצות הקטנות</b><br>
-          בעבודה שלי המערכת קוראת המון מסמכים והודעות של חברה. מכל אחד מהם היא מזהה דברים כמו אנשים ופרויקטים ואת הקשרים ביניהם.
-          <br>אם אותו טיול מופיע גם במייל וגם בהודעה, איך נחבר את מה שלמדנו משניהם?
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>המפה הגדולה · לתת לאנימציה להסתיים</b><br>
-          כשמזהים ששני קטעים מדברים על אותו טיול, אפשר לחבר את המידע משניהם לאותו צומת. ככה אפשר להגיע מהמייל של המורה להודעה על השעה החדשה דרך הטיול המשותף.
-          <br>זו המחשה. במערכת שלי חשוב גם לשמור מאיפה הגיע כל פרט כדי שנוכל לבדוק אותו.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>גרף ידע · לתת למפה לזוז הצידה</b><br>
-          למפה הזאת קוראים גרף ידע. אפשר לעבור בה מפרט אחד לאחר לפי הקשרים ביניהם, למשל מהמורה לטיול ומהטיול לירושלים.
-        </div></aside></div>
+        <aside class="notes"><div dir="rtl">אילו שלושה דברים מופיעים במדריך? אילו מילים מחברות אותם?</div></aside>
+        <div class="fragment"><aside class="notes"><div dir="rtl">חדר האוצר, המפתח והסהר הם צמתים. איזה קשר יעזור לנו לברר איפה המפתח?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">ביומן מופיע אותו מפתח. איך נחבר את מה שכתוב עליו בשני המקורות?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">אם מזהים את אותו המפתח בשני מסמכים, אפשר לעבור מהמדריך ליומן דרך צומת המפתח.</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">זו מפת קשרים. אפשר לחזור למקור כדי לבדוק מי כתב כל רמז.</div></aside></div>
         <div class="fragment"><aside class="notes"><div dir="rtl">
           <b>לעצור ולתת לכיתה להיזכר</b><br>
           רגע… איפה כבר ראינו משהו כזה? אם צריך רמז, תחשבו על תחילת ההרצאה. מי היה במרכז המפה?
@@ -433,235 +414,77 @@
           מתחילים בכפיר. כפיר הוא הבן שלי, אז הגענו אליי. עכשיו עוקבים אחרי הקשר ״עובד ב־״ ומגיעים ל־<bdi>AT&amp;T</bdi>. כמה קשרים עברנו? שניים. הצלחנו לענות גם בלי קו ישיר בין כפיר לחברה.
         </div></aside></div>
       </section>
-      <section id="agent" class="agent-slide" data-stage="0" aria-label="האם מודל שפה לבדו מספיק?">
-        <canvas aria-hidden="true"></canvas>
+      <section id="agent" class="agent-slide" data-condensed="true" data-stage="0" aria-label="מהשאלה לסוכן">
+        <canvas width="1280" height="720" aria-hidden="true"></canvas>
         <div class="agent-core" dir="ltr">LLM</div>
-        <h2 class="mission">לאן נוסעים בטיול שדנה מארגנת<br><em>ובאיזו שעה נפגשים?</em></h2>
-        <div class="gap">
-          <h2>האם מודל שפה לבדו מספיק?</h2>
-          <div class="questions">
-            <p>מי יחפש בגרף?</p>
-            <p>מי יבחר באיזה קשר להמשיך?</p>
-            <p>מי יבדוק אם מצאנו מספיק מידע?</p>
-          </div>
-          <p class="missing">המודל יכול להציע מה לעשות.<br><em>צריך גם תוכנה שתבצע את הפעולה.</em></p>
-        </div>
-        <div class="assembly">
-          <h2>מה צריך להוסיף למודל?</h2>
-          <div class="component goal"><b>מטרה</b>למצוא את היעד והשעה</div>
-          <div class="component tools"><b>כלים</b>לחפש בגרף ולקרוא הודעות</div>
-          <div class="component memory"><b>זיכרון עבודה</b>לשמור את מה שכבר מצאנו</div>
-          <div class="component control"><b>תוכנה שמנהלת את התהליך</b>להפעיל כלי ולהחזיר למודל את התוצאה</div>
-        </div>
-        <div class="agent-definition">
-          <h2>סוכן בינה מלאכותית</h2>
-          <small dir="ltr">AI Agent</small>
-          <p>מערכת שמשלבת מודל שפה וכלים<br>כדי לבצע פעולות ולהשיג מטרה.</p>
-        </div>
-        <div class="agent-loop">
-          <span>בוחר פעולה</span><span>מבצע</span><span>בודק מה מצא</span><span>מחליט מה הלאה</span>
-        </div>
-        <h2 class="launch">בואו נראה אותו <em>בפעולה.</em></h2>
-        <aside class="notes"><div dir="rtl">
-          <b>המשימה · לחכות להצעות</b><br>
-          נחזור לטיול השנתי. אם מתחילים אצל דנה, באיזה קשר כדאי לעקוב כדי לגלות לאן נוסעים?<br>
-          יש לנו מפה של כל המידע, ויש לנו מודל שפה. נניח שנתנו למודל רק את השאלה שעל המסך. האם הוא יכול לפתוח בעצמו את הגרף שלנו ולבדוק מה כתוב בו?
-          <br>גם אם אתם זוכרים את התשובה, איך הייתם בודקים אותה?
-        </div></aside>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>מה חסר? · לעצור אחרי השאלות</b><br>
-          נניח שביקשתי מכם לבדוק הודעה בטלפון שלי. אתם יכולים להגיד לי איפה לחפש, אבל הטלפון אצלי. מי יפתח את ההודעה?
-          <br>גם המודל יכול להציע ״חפשו את דנה״. כדי שזה יקרה צריך תוכנה עם גישה לגרף שתבצע את החיפוש ותחזיר לו את התוצאה.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>ההרכבה · לעקוב אחרי ארבעת החלקים</b><br>
-          המטרה שלנו היא למצוא לאן נוסעים ומתי נפגשים. יש כלי לחיפוש בגרף וכלי לקריאת הודעות. נשמור את מה שמצאנו עד עכשיו כדי שלא נתחיל מחדש בכל צעד.
-          <br>למרצה · התוכנה שעוטפת את המודל ומנהלת את התהליך נקראת Harness. היא מעבירה למודל את המטרה והמידע הזמין, מפעילה כלים מותרים לפי בקשותיו ומחזירה את התוצאות להקשר שלו. אין צורך ללמד את המונח בכיתה.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>סוכן · להצביע על האור שמקיף את המודל</b><br>
-          לכל המערכת הזאת קוראים סוכן. המודל מציע פעולה, התוכנה מבצעת אותה ומחזירה את התוצאה. עכשיו המודל יכול לבדוק מה עוד חסר ולבחור את הצעד הבא.
-          <br>נניח שמצאנו את היעד. אפשר כבר לענות? מה חסר? לפעמים חיפוש אחד מספיק. סוכן שימושי במיוחד כשכל תוצאה משפיעה על המשך החיפוש.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>לפני היציאה לדרך · לתת לכיתה לבחור</b><br>
-          האור הזהוב מייצג את הסוכן כולו. עכשיו הוא יכול לחפש בגרף. באיזה צומת כדאי להתחיל? אם נתחיל אצל דנה, באיזה קשר נבחר כדי למצוא את הטיול?
-          <br>לחכות להצעות לפני שנראה את המסלול.
-        </div></aside></div>
+        <h2 class="mission">איפה מסתתר המפתח שפותח את<br><em>חדר האוצר?</em></h2>
+        <h2 id="agent-heading" class="launch">בואו נבנה סוכן שמשתמש במודל השפה<br>כדי לחפש <em>בגרף הידע.</em></h2>
+        <div class="fragment"></div>
+        <aside class="notes"><div dir="rtl">נתחיל בחדר האוצר. איזה קשר כדאי לסוכן לבדוק ראשון?</div></aside>
       </section>
       <section id="journey" class="journey" data-stage="0" aria-labelledby="journey-question">
         <canvas aria-hidden="true"></canvas>
-        <h2 id="journey-question">לאן נוסעים בטיול ש<span>דנה</span> מארגנת ובאיזו שעה נפגשים?</h2>
+        <h2 id="journey-question">איפה מסתתר המפתח שפותח את <span>חדר האוצר?</span></h2>
         <div class="journey-context">
           <h3>חלון ההקשר</h3>
-          <div class="fact" data-fact="place"><span>יעד הטיול</span><b>ירושלים</b></div>
-          <div class="fact" data-fact="time"><span>שעת המפגש</span>
-            <div dir="ltr"><b>07:30</b><strong>08:00</strong></div>
+          <div class="fact" data-fact="place"><span>המפתח הדרוש</span><b>מפתח הירח</b></div>
+          <div class="fact" data-fact="time"><span>המחבוא</span>
+            <div dir="rtl"><b>מערה</b><strong>מגדל השעון</strong></div>
           </div>
         </div>
         <article class="source-note" data-stop="dana">
-          <h3>המורה דנה</h3>
-          <p>מחנכת כיתה ח׳ ומלמדת מתמטיקה.<br><mark>מארגנת את הטיול השנתי.</mark></p>
+          <h3>חדר האוצר</h3><p>בכניסה עומד שומר. על הדלת דרקון מוזהב.<br><mark>רק מפתח הירח פותח אותה.</mark></p>
         </article>
         <article class="source-note" data-stop="trip">
-          <h3>הטיול השנתי</h3>
-          <p>השנה נוסעים ל<mark>ירושלים</mark>.<br>פרטי המפגש נשלחו במייל מהמורה.</p>
+          <h3>מדריך החפצים</h3><p>על <mark>מפתח הירח</mark> חרוט סהר.<br>שומרת האוצר רשמה ביומן היכן החביאה אותו.</p>
         </article>
         <article class="source-note" data-stop="email">
-          <h3>מייל מהמורה</h3>
-          <p>נפגשים ביום שלישי בשעה <mark dir="ltr">07:30</mark><br>ליד שער בית הספר.</p>
+          <h3>יומן שומרת האוצר</h3><p>החבאתי את מפתח הירח <mark>במערה</mark>.</p>
         </article>
         <article class="source-note" data-stop="update">
-          <h3>הודעה מהמורה בקבוצת הכיתה</h3>
-          <p>עדכון לטיול השנתי<br>שעת המפגש נדחתה ל־<mark dir="ltr">08:00</mark>.</p>
+          <h3>הדף האחרון ביומן</h3><p>המערה הוצפה! העברתי את מפתח הירח <mark>למגדל השעון</mark>.</p>
         </article>
         <div class="journey-cue"></div>
-        <div class="journey-answer">נוסעים ל<span>ירושלים</span> ונפגשים בשעה <strong dir="ltr">08:00</strong>.</div>
+        <div class="journey-answer"><span>מפתח הירח</span> מסתתר <strong>במגדל השעון.</strong></div>
         <aside class="notes"><div dir="rtl">
           <b>המשימה · לעצור לפני החיפוש</b><br>
           משמאל המפה שלנו. מימין נשמור את הרמזים שיעזרו למודל לענות. איזו מילה בשאלה יכולה לעזור לנו למצוא נקודת התחלה?
           <br>למרצה · זה מסלול שהכנו להמחשה. מוצגים רק הרמזים שנאספו. גם השאלה נמצאת בהקשר.
         </div></aside>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>אצל דנה · לתת לכיתה לקרוא</b><br>
-          הסוכן מצא את הכרטיס של דנה. נניח שהיא גם מחנכת כיתה ח׳ ומלמדת מתמטיקה. מה מתוך הכרטיס קשור לשאלה שלנו?
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>בחירת הקשר · להמתין להצבעה</b><br>
-          מה נבחר לבדוק עכשיו? מה שהיא מלמדת, הכיתה שהיא מחנכת או מה שהיא מארגנת? למה?
-          <br>בלחיצה הבאה נעקוב אחרי הקשר ״מארגנת את״.
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>הטיול · לעקוב אחרי ירושלים</b><br>
-          המודל ביקש לבדוק איזה טיול דנה מארגנת. כלי החיפוש החזיר את הקטע הזה. מצאנו את היעד. איזה פרט עדיין חסר? איפה כדאי לחפש אותו לפי מה שכתוב כאן?
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>המייל · לא לחשוף את העדכון עדיין</b><br>
-          עכשיו יש לנו גם יעד וגם שעה. מי מוכן לצאת מהבית לפי השעה הזאת? ראינו שיש גם הודעה בקבוצת הכיתה. למה כדאי לפתוח אותה?
-        </div></aside></div>
-        <div class="fragment"><aside class="notes"><div dir="rtl">
-          <b>העדכון · להצביע על השעה שהשתנתה</b><br>
-          איזו מילה מסבירה למה נבחר בשמונה? ״נדחתה״. השעה הקודמת עדיין מופיעה במייל, אבל עכשיו יש לנו עדכון. האם גם היעד השתנה?
-        </div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">קראו את תיאור החדר. איזה פרט מקרב אותנו לתשובה?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">נבדוק את השומר, את הדרקון שעל הדלת או את המפתח שפותח אותה?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">מצאנו איזה מפתח דרוש. מי כתבה איפה החביאה אותו?</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">האם לצאת למערה עכשיו? נשאר עוד דף ביומן.</div></aside></div>
+        <div class="fragment"><aside class="notes"><div dir="rtl">מה השתנה בין שני הדפים? האם הדלת עדיין נפתחת באותו מפתח?</div></aside></div>
         <div class="fragment"><aside class="notes"><div dir="rtl">
           <b>חזרה למודל · לבדוק את התשובה</b><br>
           המודל קיבל את השאלה ואת המידע שמצאנו וניסח תשובה. מי יכול להראות על המסלול מאיפה הגיע כל פרט? מה היינו עונים אילו פספסנו את העדכון?
-          <br>עד עכשיו ראינו הדמיה. עכשיו נראה איך אותו רעיון מחבר בין דמויות ואירועים בספר אמיתי ומצביע על מקור התשובה.
         </div></aside></div>
       </section>
-      <section id="book" aria-label="גאי־דו · מסיפור לגרף ידע">
-        <img class="book-art" src="assets/gai-do.png" alt="שלושה ילדים מול חללית פגועה במגרש חלליות במדבר סהרה">
-        <canvas class="book-flight" aria-hidden="true"></canvas>
-        <h2 class="book-hook">מה אם<br>הייתם יכולים<br><em>לדבר עם ספר?</em></h2>
-        <aside class="notes"><div dir="rtl">
-          <b>לתת לכיתה רגע להתבונן</b><br>
-          אם הייתם יכולים לשאול ספר שאלה, מה הייתם שואלים אותו? איך הייתם בודקים שהתשובה באמת נמצאת בספר?
-        </div></aside>
-        <div class="fragment">
-          <div class="book-title">
-            <h2>גאי־דו</h2>
-            <p>מאת קיר בוליצ׳וב</p>
-            שלושה ילדים מוצאים<br>חללית מקולקלת במדבר סהרה.<br>
-            <strong>ואז היא מתחילה לדבר.</strong>
-          </div>
-          <aside class="notes"><div dir="rtl">
-            <b>מגרש החלליות בסהרה · פרקים 5–7, עמ׳ 19–27</b><br>
-            פאשקה, אליסה וארקדי מחפשים חללית למרוץ עד הירח ובחזרה. הם מוצאים אחת עם חור גדול בדופן. פתאום היא מבקשת שלא יעזבו אותה ומציעה לעזור להם לתקן אותה. הייתם נשארים?<br>
-            בעבודה שלי המערכת קוראת מסמכים של חברה ומחברת בין הרמזים. הפעם נתתי לה לקרוא את הספר הזה. אילו דברים בתמונה יהפכו לנקודות במפה?
-          </div></aside>
-        </div>
-        <div class="fragment">
-          <div class="book-map">
-            <h2>איך הפכתי את הסיפור <em>לגרף ידע?</em></h2>
-            <svg viewBox="0 0 1280 720" aria-hidden="true">
-              <path class="book-link" pathLength="1" d="M936 363 H650"/>
-              <g class="crew-links">
-                <path class="book-link side" pathLength="1" d="M650 363 C495 363 480 167 195 167"/>
-                <path class="book-link" pathLength="1" d="M650 363 H195"/>
-                <path class="book-link side" pathLength="1" d="M650 363 C495 363 480 559 195 559"/>
-              </g>
-              <path class="book-route" pathLength="1" d="M936 363 H195"/>
-            </svg>
-            <span class="book-edge ship-edge">מתחרה</span>
-            <div class="book-node ship"><i></i>גאי־דו</div>
-            <div class="book-node race"><i></i>המרוץ לירח ובחזרה</div>
-            <div class="book-node captain side"><i></i>פאשקה</div>
-            <div class="book-node navigator"><i></i>אליסה</div>
-            <div class="book-node mechanic side"><i></i>ארקדי</div>
-          </div>
-          <aside class="notes"><div dir="rtl">
-            <b>רק פיסה מהמפה</b><br>
-            המערכת מצאה בספר דמויות, חללית ואירוע. הנה קשר אחד שהיא מצאה ביניהם. גאי־דו משתתפת במרוץ. איזה קשר הייתם מציירים בין הילדים למרוץ? מה הייתם כותבים על הקווים?
-          </div></aside>
-        </div>
-        <div class="fragment">
-          <div class="book-roles">
-            <h2>איך אליסה קשורה ל<em>גאי־דו</em>?</h2>
-            <span class="book-edge side">קפטן בזינוק</span>
-            <span class="book-edge">נווטת</span>
-            <span class="book-edge side">מכונאי</span>
-          </div>
-          <aside class="notes"><div dir="rtl">
-            <b>לתת לתלמידים להוביל את החיפוש</b><br>
-            נתחיל בגאי־דו. לאן נגיע אם נעקוב אחרי הקו? עכשיו יש שלוש אפשרויות. איזה קו מוביל לאליסה? מה הוא מספר לנו על התפקיד שלה?
-          </div></aside>
-        </div>
-        <div class="fragment">
-          <div class="book-proof">
-            <h2><em>אליסה</em> ניווטה את גאי־דו במרוץ.</h2>
-            <p>גאי־דו &nbsp;·&nbsp; פרק 29 &nbsp;·&nbsp; עמ׳ 108</p>
-          </div>
-          <aside class="notes"><div dir="rtl">
-            <b>לעקוב אחרי הקו הזהוב</b><br>
-            מהחללית הגענו למרוץ, ומהמרוץ דרך התפקיד ״נווטת״ הגענו לאליסה. המערכת גם שמרה איפה מצאה את הקשר הזה בספר.<br>
-            ראינו איך קשרים בספר מובילים לתשובה ולמקור שלה. אם בינה מלאכותית יודעת לעשות כל כך הרבה, מה נשאר לי לעשות בעבודה?
-          </div></aside>
-        </div>
+      <section id="human-design" aria-labelledby="design-title">
+        <h2 class="closing-title" id="design-title">איך המודל ידע איזה דף ביומן לקרוא?</h2>
+        <p class="fragment graph-comment">אנשים בנו כלי שמאפשר למודל <strong>לחפש בגרף.</strong></p>
+        <aside class="notes"><div dir="rtl">אנשים פיתחו מודל שיכול לנהל איתנו שיחה. לפעמים הוא עונה כל כך יפה שנדמה שהוא כבר יכול לפתור הכול. אבל נניח שיש מיליון דפים ביומן. איך הוא ימצא דווקא את הדף שבו שומרת האוצר כתבה שהעבירה את המפתח? תנו לכיתה רגע לחשוב.<br><br>לחצו והצביעו על המסלול המואר. כאן נכנסה החלטה של מהנדסים: להשתמש בגרף ידע כדי לחבר בין החדר, המפתח והדפים שמזכירים אותו. הם בנו כלי חיפוש שהסוכן יכול להפעיל. כך המודל מקבל את הרמז הדרוש בתוך ההקשר שלו.<br><br>זו בעיה אחת שאנשים מצאו לה פתרון. אילו בעיות עוד מחכות לאנשים שיפתרו אותן?</div></aside>
       </section>
-      <section id="engineering" data-step="0" aria-label="למה צריך מהנדסים?">
-        <canvas aria-hidden="true"></canvas>
-        <div class="eng-intro">
-          <h2>אם בינה מלאכותית כבר כותבת קוד…</h2>
-          <p>למה בכלל צריך <em>מהנדסים?</em></p>
+      <section id="stem" aria-labelledby="stem-title">
+        <h2 id="stem-title" class="closing-title">איזו בעיה הייתם רוצים לפתור?</h2>
+        <div class="stem-examples">
+          <article style="--accent:#88deff"><span class="illustration" aria-hidden="true">🌌</span><h3>פיזיקה</h3><p>ממה עשוי החומר האפל?</p></article>
+          <article style="--accent:#bcecd7"><span class="illustration" aria-hidden="true">🩺</span><h3>רפואה</h3><p>איך נזהה מחלה עוד לפני שמופיעים תסמינים?</p></article>
+          <article style="--accent:#ffd280"><span class="illustration" aria-hidden="true">🌳</span><h3>הנדסה</h3><p>איך נקרר את הרחובות שלנו בגל החום הבא?</p></article>
         </div>
-        <aside class="notes"><div dir="rtl">
-          <b>לתת לכיתה כעשרים שניות</b><br>
-          נעזרתי בבינה מלאכותית כדי לבנות את המצגת הזאת, כולל החללית שאתם רואים עכשיו. אם היא יכולה לכתוב קוד, למה בכלל ללמוד לתכנת? מי חושב שבעתיד עדיין נצטרך מהנדסות ומהנדסים? למה?
-        </div></aside>
-        <div class="fragment">
-          <div class="eng-parts">
-            <svg viewBox="0 0 1280 720" aria-hidden="true">
-              <path/><path/><path/><path/>
-            </svg>
-            <p>מי מחליט <em>לאן נטוס?</em></p>
-            <p>מי מתכנן <em>את המנועים?</em></p>
-            <p>מי בודק <em>שהחיישן מדייק?</em></p>
-            <p>מי ימציא <em>את הדגם הבא?</em></p>
-          </div>
-          <aside class="notes"><div dir="rtl">
-            <b>לבקש מהכיתה להציע שדרוג</b><br>
-            נניח שאתם צוות ההנדסה. אתם רוצים שגאי־דו תגיע לירח מהר יותר, אבל בלי להוסיף דלק. מה הייתם משנים? איך הייתם בודקים אם הרעיון שלכם עובד?<br>
-            גם בעבודה שלי יש שאלות כאלה. למשל, איך בודקים שהסוכן מצא את העדכון על שעת הטיול? אפשר להסתיר את העדכון, להחזיר אותו ולהשוות בין התשובות.
-          </div></aside>
-        </div>
-        <div class="fragment">
-          <div class="eng-build">
-            <h2>בינה מלאכותית יכולה להציע רעיונות.</h2>
-            <p>אנחנו <em>בונים, בודקים ומשפרים.</em></p>
-          </div>
-          <aside class="notes"><div dir="rtl">
-            <b>לחכות עד שהטבעות נדלקות</b><br>
-            הנה הרעיון שלי לחללית הבאה. היא נראית מהירה. זה אומר שהיא באמת מהירה יותר? איך נגלה?<br>
-            זה החלק שאני הכי אוהב בעבודה שלי. יש לי רעיון, אני בונה משהו בעזרת הבינה המלאכותית ומנסה אותו. לפעמים הניסיון הראשון נכשל, ואז אני צריך לגלות למה. וברגע שזה עובד, אני כבר רוצה לנסות את הרעיון הבא.
-          </div></aside>
-        </div>
-        <div class="fragment">
-          <h2 class="eng-invent">מה אתם הייתם רוצים <em>להמציא?</em></h2>
-          <aside class="notes"><div dir="rtl">
-            <b>לתת לחללית להיעלם ואז להקשיב</b><br>
-            אם הייתם יכולים לבנות משהו עם בינה מלאכותית, מה הייתם ממציאים? לשמוע שני רעיונות ולשאול על אחד מהם מה הדבר הראשון שהייתם מנסים.
-          </div></aside>
-        </div>
+        <aside class="notes"><div dir="rtl">תנו לכיתה לבחור שאלה אחת. מה כבר ידוע עליה? מה עדיין צריך לגלות, למדוד או לבנות?<br><br>למשל, בעיר חמה אפשר לשאול את ה־AI איפה כדאי לשתול עצים. מישהו עדיין צריך לצאת לרחוב, למדוד טמפרטורות בשמש ובצל, להשוות בין מקומות ולהחליט איפה עץ יעזור הכי הרבה. אחרי ששותלים, צריך גם לבדוק מה השתנה.<br><br>בשביל זה לומדים STEM: מדעים עוזרים לנו לשאול ולבדוק, מתמטיקה להשוות תוצאות, וטכנולוגיה והנדסה לבנות פתרון ולשפר אותו. גם אתם יכולים לבחור בעיה שחשובה לכם. מה הייתם רוצים לגלות או לבנות?</div></aside>
+      </section>
+      <section id="thanks" aria-labelledby="thanks-title">
+        <svg class="constellation" viewBox="0 0 1280 720" fill="none" aria-hidden="true">
+          <g stroke="#ae99ef" opacity=".42"><circle cx="342" cy="370" r="235" stroke-dasharray="2 9"/><path d="M45 530 100 461 157 441 M70 134 140 167 218 139 272 182 M500 156 558 200 640 185 725 225 M448 564 527 620 606 591"/></g>
+          <path id="closing-path" d="M520 368 593 368 628 405 696 405 728 375 781 375" stroke="#91cdbf" opacity=".65"/>
+          <use href="#closing-path" class="signal" stroke="#d8ffe9" stroke-width="3"/>
+          <g fill="#c4abea"><circle cx="100" cy="461" r="4"/><circle cx="140" cy="167" r="5"/><circle cx="218" cy="139" r="3"/><circle cx="558" cy="200" r="4"/><circle cx="640" cy="185" r="3"/><circle cx="527" cy="620" r="5"/></g>
+          <g fill="#bbefdd"><circle cx="593" cy="368" r="4"/><circle cx="696" cy="405" r="5"/><circle cx="781" cy="375" r="4"/></g>
+        </svg>
+        <div class="farewell"><h2 id="thanks-title">תודה רבה!</h2><p>שאלות?</p></div>
+        <figure class="qr"><img src="assets/thank-you-qr.png" alt="קוד לסריקה של מדען בכיתה"></figure>
       </section>
     </div>
   </main>

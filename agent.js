@@ -35,7 +35,8 @@ function syncAgent(event) {
   cancelAnimationFrame(frame);
   if(deck.getCurrentSlide()!==slide) return;
   if(document.hidden || deck.isPaused()) return;
-  const stage=slide.querySelectorAll('.fragment.visible').length;
+  const step=slide.querySelectorAll('.fragment.visible').length;
+  const stage=slide.dataset.condensed && step > 0 ? 4 : step;
   slide.dataset.stage=stage;
   const still=motion.matches || window!==window.top || deck.isOverview();
   const returning=event?.previousSlide?.id==='journey' && stage===4 && !still;

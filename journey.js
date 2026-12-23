@@ -2,7 +2,7 @@ import { PerspectiveCamera, Vector3 } from './vendor/three/build/three.module.js
 import { createOrb } from './orb.js';
 import { createAgentArt } from './agent-art.js';
 import { graphPoints, graphLinks } from './network.js?v=2';
-import { launchFrame } from './agent.js?v=2';
+import { launchFrame } from './agent.js?v=3';
 
 const slide=document.querySelector('.journey');
 const canvas=slide.querySelector('canvas');
@@ -63,21 +63,21 @@ const focus=new Vector3(), offset=new Vector3(), tmp=new Vector3();
 // The camera and the visitor follow the same world-space segments.
 // An extra stop at Dana lets the class decide before the first traversal.
 const route=[
-  {id:8, name:'דנה', color:gold},
-  {id:3, name:'הטיול השנתי', color:blue, link:'מארגנת את הטיול'},
-  {id:2, name:'המייל', color:gold, link:'פרטי המפגש נשלחו במייל'},
-  {id:7, name:'העדכון', color:violet, link:'שעת המפגש עודכנה בהודעה'}
+  {id:8, name:'חדר האוצר', color:gold},
+  {id:3, name:'מפתח הירח', color:blue, link:'נפתח בעזרת'},
+  {id:2, name:'יומן שומרת האוצר', color:gold, link:'המחבוא מתועד ביומן'},
+  {id:7, name:'העדכון', color:violet, link:'מחבוא חדש בדף האחרון'}
 ];
 const prompts=[
   'איפה כדאי להתחיל לחפש?',
-  'איזה פרט בכרטיס של דנה יעזור לנו?',
+  'איזה פרט בכרטיס של חדר האוצר יעזור לנו?',
   'באיזה קשר נבחר?',
-  'מצאנו את היעד. איפה נחפש את השעה?',
+  'מצאנו את המפתח הדרוש. מי תיעדה את המחבוא?',
   'אפשר כבר לענות, או שכדאי לבדוק גם את העדכון?',
   'מה השתנה ומה נשאר אותו דבר?',
   ''
 ];
-const choices=[[3,'מארגנת את הטיול'],[13,'מלמדת מתמטיקה'],[16,'מחנכת את כיתה ח׳']];
+const choices=[[3,'נפתח בעזרת'],[13,'מעוטר בדרקון'],[16,'מוגן בידי שומר']];
 const rest=[
   [origin,850,.04,375],
   [points[8],365,-.54,278],
@@ -195,7 +195,7 @@ function selection(t,time) {
     dot(end,9,mint,1);
     if(t>1) caption(value,end.x,end.y+(id===16?39:-39),mint,23);
   }
-  if(t>1) caption('דנה',dana.x,dana.y+52);
+  if(t>1) caption('חדר האוצר',dana.x,dana.y+52);
 }
 function trace(stage,t,time,p) {
   const index=[-1,0,0,1,2,3,3][stage];
@@ -231,7 +231,7 @@ function trace(stage,t,time,p) {
     stroke(email,update,violet,.55,2);
     glow(update.x,update.y,32+15*pulse,violet,.64);
     dot(update,9,violet,1);
-    caption('הודעה חדשה',update.x,Math.max(121,update.y-45),violet,22);
+    caption('דף חדש',update.x,Math.max(121,update.y-45),violet,22);
   }
   if(stage===6) {
     if(p===1) route.forEach(({id,name},i)=>{
@@ -313,9 +313,20 @@ function reveal(stage,t,previous) {
 
 let frame;
 const entrance=[];
+const designSlide=document.querySelector('#human-design');
+function showDesignGraph() {
+  designSlide.prepend(canvas);
+  fitBackground();
+  aim(6,9,0);
+  field(.35,null,1);
+  if(designSlide.querySelector('.fragment.visible')) trace(6,9,0,1);
+  shadeGraph();
+}
 function syncJourney(event) {
   cancelAnimationFrame(frame);
   for(const animation of entrance.splice(0)) animation.cancel();
+  if(deck.getCurrentSlide()===designSlide) { showDesignGraph(); return; }
+  if(canvas.parentElement!==slide) slide.prepend(canvas);
   if(deck.getCurrentSlide()!==slide || deck.isPaused() || document.hidden) return;
   fitBackground();
   const stage=slide.querySelectorAll('.fragment.visible').length;
@@ -369,6 +380,7 @@ function syncJourney(event) {
 for(const event of ['ready','slidechanged','fragmentshown','fragmenthidden','paused','resumed','overviewshown','overviewhidden']) deck.on(event,syncJourney);
 reduced.addEventListener('change',syncJourney);
 deck.on('resize',()=>{
+  if(deck.getCurrentSlide()===designSlide) { showDesignGraph(); return; }
   if(deck.getCurrentSlide()!==slide) return;
   if(reduced.matches || window!==window.top || deck.isOverview()) syncJourney();
   else fitBackground();
