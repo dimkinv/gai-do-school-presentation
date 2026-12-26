@@ -62,7 +62,7 @@
 }
 .stem-examples .energy { --crop:100%; }
 .stem-examples .alignment::before {
-  background:url("assets/stem-alignment.png") center 48% / cover no-repeat;
+  background:url("assets/stem-alignment.png?v=2") center 54% / cover no-repeat;
 }
 .stem-examples .city { --crop:0%; }
 .stem-examples article::after {
