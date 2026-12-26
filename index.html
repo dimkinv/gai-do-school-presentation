@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>מדע בכיתה</title>
   <link rel="stylesheet" href="vendor/reveal.js/dist/reveal.css">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <link rel="stylesheet" href="opening.css">
   <link rel="stylesheet" href="ai.css">
   <link rel="stylesheet" href="model.css">
@@ -20,7 +20,11 @@
   <script defer src="vendor/reveal.js/plugin/notes/notes.js"></script>
   <script defer src="presentation.js?v=5"></script>
   <script type="module" src="opening.js?v=2"></script>
-  <script type="module" src="about.js?v=5"></script>
+  <script type="module">
+    import { personalGraph } from './about.js?v=5';
+    const globe = document.querySelector('#att canvas').getContext('2d');
+    personalGraph(globe).node(10, [360, 360, 296], 10, 0, 0);
+  </script>
   <script type="module" src="model.js"></script>
   <script type="module" src="retrieval.js?v=2"></script>
   <script type="module" src="capacity.js"></script>
@@ -114,8 +118,39 @@
         <div class="fragment"><aside class="notes"><div dir="rtl">
           שימו לב איך הצגתי את עצמי. אני במרכז, ומסביבי כל מיני דברים שקשורים אליי. המשפחה שלי, התחביבים שלי, מקום העבודה שלי.
           <br><br>תזכרו רגע את התמונה הזאת, כי עוד מעט נבין למה בחרתי להציג את עצמי דווקא ככה.
-          <br><br>ועכשיו בואו נדבר על בינה מלאכותית.
+          <br><br>בואו נתקרב לרגע לעיגול של מקום העבודה שלי. כמה אנשים לדעתכם עובדים איתי ב־<bdi>AT&amp;T</bdi> ברחבי העולם?
         </div></aside></div>
+      </section>
+      <section id="att" aria-labelledby="att-title">
+        <div class="company">
+          <canvas width="720" height="720" aria-hidden="true"></canvas>
+          <h2 id="att-title" dir="ltr">AT&amp;T</h2>
+          <p>חברת תקשורת אמריקאית</p>
+        </div>
+        <div class="scale">
+          <p><strong dir="ltr">133,030</strong>עובדות ועובדים בעולם בסוף 2025</p>
+          <aside class="notes"><div dir="rtl">
+            בסוף 2025 עבדו ב־<bdi>AT&amp;T</bdi> יותר מ־133 אלף אנשים. אם בכל כיתה יש 30 תלמידים, כמה כיתות צריך בשביל להושיב את כולנו? יותר מ־4,400 כיתות!<br><br>
+            אנחנו מספקים שירותי סלולר ואינטרנט. כשאתם שולחים סרטון לחבר, הוא עובר ברשת של חברת תקשורת. כמה ג׳יגה־בייט לדעתכם עוברים ברשת שלנו ביום?
+            <br><br><a href="https://sustainability.att.com/progress/corporate-responsibility-kpis">נתוני החברה לשנת 2025</a>
+          </div></aside>
+          <div class="fragment traffic">
+            <p><strong dir="ltr">1,000,000,000</strong>ג׳יגה־בייט עוברים ברשת שלנו ביום עבודה ממוצע</p>
+            <aside class="notes"><div dir="rtl">
+              מיליארד ג׳יגה־בייט ביום עבודה ממוצע בשנת 2025. זה בערך כמו למלא שמונה מיליון טלפונים של 128 ג׳יגה־בייט כל אחד.<br><br>
+              הסרטון שלכם עובר ברשת בדרך לחבר. ומה עם המידע שאנחנו שומרים כדי שהחברה תוכל לעבוד?
+              <br><br><a href="https://sustainability.att.com/progress/corporate-responsibility-kpis">תעבורת הרשת ב־2025, לפי <bdi>AT&amp;T</bdi></a>
+            </div></aside>
+          </div>
+          <div class="fragment storage">
+            <p><strong>מיליוני ג׳יגה־בייט</strong>של מידע עסקי ותפעולי שמורים בענן</p>
+            <aside class="notes"><div dir="rtl">
+              כבר ב־2024 שמרנו בענן כמה פטה־בייט של נתוני החברה. כל פטה־בייט הוא מיליון ג׳יגה־בייט.<br><br>
+              זוכרים איך חיפשתם את מספר הכיתה בין מאה הודעות? עכשיו דמיינו שטכנאית צריכה למצוא את ההוראות הכי עדכניות לתיקון תקלה. איך היא תדע איזו גרסה נכונה? כאן בינה מלאכותית יכולה לעזור. איפה עוד אתם פוגשים אותה ביום־יום?
+              <br><br><a href="https://www.fierce-network.com/cloud/how-att-vetting-hundreds-ai-use-cases">דיווח על נתוני החברה בענן, יוני 2024</a>
+            </div></aside>
+          </div>
+        </div>
       </section>
       <section id="ai" aria-labelledby="ai-question">
         <h2 id="ai-question">איפה פוגשים <em>בינה מלאכותית</em> חוץ מבצ׳אט?</h2>
