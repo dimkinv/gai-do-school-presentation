@@ -1,3 +1,15 @@
+.reveal .slides #game {
+  height: 100%;
+  padding: 0;
+  background: #04111d url("assets/treasure-door.png") center / cover no-repeat;
+  text-align: right;
+  align-content: center;
+}
+#game > div { margin-right: 80px; }
+#game h2 { margin: 0; font-size: 88px; line-height: 1.1; }
+#game h2 span { color: #ffda90; }
+#game p { margin: 38px 0 0; font-size: 48px; line-height: 1.25; }
+
 .reveal .slides .knowledge {
   height: 100%;
   text-align: center;
