@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="agent.css">
   <link rel="stylesheet" href="journey.css?v=3">
   <link rel="stylesheet" href="closing.css?v=4">
+  <link rel="stylesheet" href="live/slide.css?v=1">
   <script defer src="vendor/reveal.js/dist/reveal.js"></script>
   <script defer src="vendor/reveal.js/plugin/notes/notes.js"></script>
   <script defer src="presentation.js?v=5"></script>
@@ -31,6 +32,7 @@
   <script type="module" src="graph.js?v=8"></script>
   <script type="module" src="agent.js?v=3"></script>
   <script type="module" src="journey.js?v=8"></script>
+  <script type="module" src="live/slide.js?v=1"></script>
 <style>
     /* Reserve clue space so each source heading stays in place during reveals. */
     .retrieval[data-phase="0"] .source p { display:block; visibility:hidden; }
@@ -586,7 +588,23 @@
           אולי בעוד כמה שנים מישהי או מישהו מכם יפתרו בעיה שהיום אפילו אני לא יודע איך לגשת אליה.
         </div></aside>
       </section>
-      <section id="thanks" aria-labelledby="thanks-title">
+        <section id="class-map" aria-label="מפת הרעיונות של הכיתה">
+          <canvas width="2560" height="1440" aria-hidden="true"></canvas>
+          <div class="map-top"><span id="class-badge"></span><span id="class-total"></span></div>
+          <div id="live-panel"></div>
+          <div id="map-labels"></div>
+          <div id="map-info"></div>
+          <footer id="live-buttons"></footer>
+          <div id="live-warning" role="status"></div>
+          <aside class="notes"><div dir="rtl">
+            סרקו את הקוד ושלחו רעיון אחד, בלי שמות או פרטים מזהים. חפשו את המספר שלכם על המסך.
+            אחרי כשתי דקות לחצו על יצירת המפה. אילו רעיונות מתחברים? בחרו נושא, ואז כוכב.
+            האם הייתם מחברים אותו לנושא אחר? מה הקשר שלא ציפיתם למצוא? בחרו שאלה לבינה המלאכותית.
+            איך נבדוק אם ההצעה שלה באמת עובדת? בסוף לחצו על סיום. במעבר בין הרצאות השתמשו בכיתה הבאה בשקף התודה.
+          </div></aside>
+        </section>
+        <section id="thanks" aria-labelledby="thanks-title">
+          <button id="next-class" hidden></button>
         <svg class="constellation" viewBox="0 0 1280 720" fill="none" aria-hidden="true">
           <g stroke="#ae99ef" opacity=".42"><circle cx="342" cy="370" r="235" stroke-dasharray="2 9"/><path d="M45 530 100 461 157 441 M70 134 140 167 218 139 272 182 M500 156 558 200 640 185 725 225 M448 564 527 620 606 591"/></g>
           <path id="closing-path" d="M520 368 593 368 628 405 696 405 728 375 781 375" stroke="#91cdbf" opacity=".65"/>
