@@ -4,7 +4,7 @@ import { drawGalaxy } from './galaxy.js';
 import { personalGraph, personalPosition, pathPosition, portraitsReady } from './about.js?v=5';
 
 const slide = document.querySelector('.knowledge');
-const { ctx, glow, orb } = createOrb(slide.querySelector('canvas'));
+const { ctx, glow } = createOrb(slide.querySelector('canvas'));
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const tau = 2*Math.PI;
 const clamp = x => Math.max(0,Math.min(1,x));
@@ -128,21 +128,9 @@ function draw(stage,t,time,previousPath) {
     if(stage===8 || stage===10) traceFamily(stage===10,t,time);
     return;
   }
-  const focus=stage===1 ? ease(t/1.35) : 0;
-  const light=[1,1-.81*focus,.09,.34,.34-.28*ease(t/5)][stage];
-  drawGalaxy(ctx,glow,640,407,.83+focus*1.7,light,time,1,96,0);
-  if(stage===1 && t<1.2) {
-    const fade=1-ease(t/1.2);
-    ctx.save();
-    ctx.strokeStyle='#ffbe6a';
-    ctx.lineWidth=4;
-    ctx.globalAlpha=fade;
-    ctx.beginPath();
-    ctx.arc(640,407,104*fade,0,tau);
-    ctx.stroke();
-    orb(640,407,44*fade,time,0);
-    ctx.restore();
-  }
+  if(stage===1) return;
+  const light=stage===2 ? .09 : stage===3 ? .34 : .34-.28*ease(t/5);
+  drawGalaxy(ctx,glow,640,407,.83,light,time,1,96,0);
   if(stage>=3) network(stage,t,time);
 }
 
@@ -166,6 +154,7 @@ function syncGraph(event) {
   if(deck.getCurrentSlide()!==slide || document.hidden || deck.isPaused()) return;
   const stage=1+slide.querySelectorAll('.fragment.visible').length;
   const still=motion.matches || window!==window.top || deck.isOverview();
+  slide.classList.toggle('from-game', !still && stage===1 && event?.previousSlide?.id==='game');
   const start=performance.now();
   const prior=slide.dataset.stage;
   let previousPath;
@@ -199,7 +188,7 @@ function syncGraph(event) {
   }
   let last=-Infinity;
   function tick(now) {
-    if(!still) frame=requestAnimationFrame(tick);
+    if(!still && stage!==1) frame=requestAnimationFrame(tick);
     if(now-last<30) return;
     last=now;
     lastTime=still?9:(now-start)/1000;

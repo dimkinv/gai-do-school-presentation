@@ -1,7 +1,9 @@
+#game, .knowledge::before {
+  background: #04111d url("assets/treasure-door.png") center / cover no-repeat;
+}
 .reveal .slides #game {
   height: 100%;
   padding: 0;
-  background: #04111d url("assets/treasure-door.png") center / cover no-repeat;
   text-align: right;
   align-content: center;
 }
@@ -17,6 +19,14 @@
   --person: #d5b1ff;
   --place: #7fdbff;
 }
+.knowledge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.knowledge[data-stage="1"]::before { opacity: .32; }
 .knowledge canvas, .knowledge .fragment { position: absolute; inset: 0; pointer-events: none; }
 .knowledge :is(h2,p) { margin: 0; }
 .knowledge :is(.trip-note,.example-map,.graph-title) { position: absolute; display: none; }
@@ -34,7 +44,7 @@
 }
 .trip-note header { color:#a0ccc9; font-size:29px; margin-bottom:24px; }
 .trip-note header::before { content:"✦"; margin-left:12px; color:var(--mint); }
-.trip-note p { font-size:47px; font-weight:600; }
+.trip-note p { font-size:43px; font-weight:600; text-wrap:balance; }
 .knowledge[data-stage="2"] .trip-note {
   top:58px; padding:0; border-color:transparent;
   background:none; box-shadow:none;
@@ -93,7 +103,9 @@
 .graph-title small { font-size:34px; color:#b3ced9; }
 .knowledge .graph-title p { margin-top:30px; font-size:48px; line-height:1.4; }
 @media (prefers-reduced-motion: no-preference) {
-  .knowledge.present[data-stage="1"] .trip-note { animation:focus-note 1.25s cubic-bezier(.2,.7,.3,1) backwards; }
+  .knowledge.present[data-stage="2"]::before { transition: opacity .55s ease-out; }
+  .knowledge.from-game[data-stage="1"]::before { animation:dim-door .55s ease-out; }
+  .knowledge.from-game[data-stage="1"] .trip-note { animation:focus-note .45s .1s ease-out backwards; }
   .knowledge.present .concept::before { animation:arrive .65s .65s backwards; }
   .knowledge.present .relation { animation:link-in .7s 1.45s backwards; }
   .knowledge.present .destination { animation-delay:1.95s; }
@@ -101,5 +113,6 @@
   .knowledge.present .graph-title { transition:opacity .35s, visibility .35s; }
   .knowledge.present[data-stage="5"] .graph-title { transition:opacity .7s .75s, visibility 0s; }
   @keyframes link-in { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
-  @keyframes focus-note { from { opacity:0; transform:scale(.035) translateY(180px) rotate(-8deg); } }
+  @keyframes dim-door { from { opacity:1; } }
+  @keyframes focus-note { from { opacity:0; transform:translateY(14px); } }
 }
