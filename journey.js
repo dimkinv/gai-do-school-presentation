@@ -11,7 +11,7 @@ const {shell,spark,connect}=createAgentArt(ctx,glow);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const cue=slide.querySelector('.journey-cue');
 const answer=slide.querySelector('.journey-answer');
-const [place,meeting]=slide.querySelectorAll('.fact');
+const [keyFact,locationFact]=slide.querySelectorAll('.fact');
 const notes=[...slide.querySelectorAll('.source-note')];
 const flying=document.createElement('div');
 flying.className='flying-clue';
@@ -27,9 +27,10 @@ const width=910, height=550;
 const camera=new PerspectiveCamera(46,width/height,5,3000);
 // Preserve the slide's coordinates while drawing into any letterbox space too.
 let padX=0, padY=0;
-let captionScale=1;
+let captionScale=1, captionWidth=width;
 function fitBackground(){
-  captionScale=parseFloat(getComputedStyle(slide).getPropertyValue("--caption-scale")) || 1;
+  captionScale=parseFloat(getComputedStyle(canvas.parentElement).getPropertyValue("--caption-scale")) || 1;
+  captionWidth=canvas.parentElement===slide ? width : 1280;
   const viewport=deck.getRevealElement();
   const scale=deck.getScale();
   padX=Math.max(0,Math.ceil((viewport.clientWidth/scale-1280)/2));
@@ -42,17 +43,20 @@ function fitBackground(){
   ctx.setTransform(ratio,0,0,ratio,padX*ratio,padY*ratio);
 }
 
-function shadeGraph(){
+function shadeGraph(ending=false){
   ctx.save();
   ctx.globalCompositeOperation='destination-out';
   const vertical=ctx.createLinearGradient(0,0,0,720);
-  for(const [y,alpha] of [[0,.88],[.1,.9],[.24,0],[.75,0],[.91,.9],[1,.86]]) {
+  const stops=ending
+    ? [[0,1],[.14,.95],[.3,0],[.51,0],[.68,.92],[1,1]]
+    : [[0,.88],[.1,.9],[.24,0],[.75,0],[.91,.9],[1,.86]];
+  for(const [y,alpha] of stops) {
     vertical.addColorStop(y,`rgba(0,0,0,${alpha})`);
   }
   const side=ctx.createLinearGradient(795,0,964,0);
   side.addColorStop(0,'transparent');
   side.addColorStop(1,'rgba(0,0,0,.91)');
-  for(const mask of [vertical,side]){
+  for(const mask of ending ? [vertical] : [vertical,side]){
     ctx.fillStyle=mask;
     ctx.fillRect(-padX,-padY,1280+2*padX,720+2*padY);
   }
@@ -62,31 +66,35 @@ const points=graphPoints.map(({x,y,z})=>new Vector3(x,y,z));
 const projected=points.map(()=>({}));
 const origin=new Vector3();
 const focus=new Vector3(), offset=new Vector3(), tmp=new Vector3();
-// The camera and the visitor follow the same world-space segments.
-// An extra stop at Dana lets the class decide before the first traversal.
+// A link always reads from the preceding node to this one, including in the recap.
 const route=[
   {id:8, name:'חדר האוצר', color:gold},
   {id:3, name:'מפתח הירח', color:blue, link:'נפתח בעזרת'},
-  {id:2, name:'יומן שומרת האוצר', color:gold, link:'המחבוא מתועד ביומן'},
-  {id:7, name:'העדכון', color:violet, link:'מחבוא חדש בדף האחרון'}
+  {id:2, name:'יומן שומרת האוצר', color:gold, link:'מוזכר בתוך'},
+  {id:7, name:'הדף האחרון', color:violet, link:'כולל את'}
+];
+const choices=[
+  route[1],
+  {id:13, name:'דרקון מוזהב', link:'מעוטר בדמות'},
+  {id:16, name:'שומר', link:'מוגן בידי'}
 ];
 const prompts=[
   'איפה כדאי להתחיל לחפש?',
   'איזה פרט בכרטיס של חדר האוצר יעזור לנו?',
   'באיזה קשר נבחר?',
-  'מצאנו את המפתח הדרוש. מי תיעדה את המחבוא?',
+  'מי תיעדה את מחבוא המפתח, ובאיזה מסמך?',
   'אפשר כבר לענות, או שכדאי לבדוק גם את העדכון?',
   'מה השתנה ומה נשאר אותו דבר?',
   ''
 ];
-const choices=[[3,'נפתח בעזרת'],[13,'מעוטר בדרקון'],[16,'מוגן בידי שומר']];
+const recapX=[805,595,345,100];
 const rest=[
   [origin,850,.04,375],
-  [points[8],365,-.54,278],
-  [points[8],525,-.63,366],
-  [points[3],350,-.21,278],
-  [points[2],345,.62,278],
-  [points[7],350,-.35,278],
+  [points[route[0].id],365,-.54,260],
+  [points[route[0].id],525,-.63,350],
+  [points[route[1].id],350,-.21,260],
+  [points[route[2].id],345,.62,260],
+  [points[route[3].id],350,-.35,260],
   [new Vector3(70,0,0),825,.18,342]
 ];
 
@@ -112,7 +120,33 @@ function aim(stage,t,time) {
   camera.updateMatrixWorld();
   camera.setViewOffset(width,height,0,358-mix(h0,h1,p),width,height);
   points.forEach((v,i)=>project(v,projected[i]));
+  frameNodes(stage,p);
   return p;
+}
+
+// Reserve space for both ends of each link as the 3D camera turns. Move the
+// projected hubs themselves so the surrounding network stays connected.
+function frameNodes(stage,p) {
+  if(stage<2) return;
+  const pan=ease((p-.38)/.62);
+  const step=stage===2 ? 0 : stage===6 ? 3 : stage-3+pan;
+  const y=stage===2 ? mix(260,350,p) : stage===3 ? mix(350,260,p) : 260;
+  const recap=stage===6 ? p : 0;
+  route.forEach(({id},i)=>{
+    const point=projected[id];
+    const x=455+(step-i)*340;
+    const weight=stage===2 ? p : 1;
+    point.x=mix(point.x,mix(x,recapX[i],recap),weight);
+    point.y=mix(point.y,mix(y,350,recap),weight);
+  });
+  if(stage<=3) {
+    const weight=stage===2 ? p : 1-ease(p);
+    choices.slice(1).forEach(({id},i)=>{
+      const point=projected[id];
+      point.x=mix(point.x,775,weight);
+      point.y=mix(point.y,i===0?205:495,weight);
+    });
+  }
 }
 
 function stroke(a,b,color,alpha,size=1) {
@@ -131,7 +165,7 @@ function dot(p,r,color,alpha) {
   ctx.arc(p.x,p.y,r,0,tau);
   ctx.fill();
 }
-function field(detail,launch,p) {
+function field(detail,launch,p,isolated=-1) {
   ctx.save();
   ctx.globalCompositeOperation='lighter';
   if(launch && p<1) projected.forEach((point,i)=>{
@@ -140,12 +174,13 @@ function field(detail,launch,p) {
     point.y=mix(start.y,point.y,p);
   });
   for(const [a,b] of graphLinks) {
+    if(a===isolated || b===isolated) continue;
     const u=projected[a],v=projected[b];
     if(Math.min(u.depth,v.depth)<85) continue;
     stroke(u,v,graphPoints[a].color,(a<18 ? .48 : .22)*(1-detail*.56),a<18?1.6:1);
   }
   projected.forEach((p,i)=>{
-    if(p.depth<80) return;
+    if(p.depth<80 || i===isolated) return;
     const {color,radius}=graphPoints[i];
     let size=Math.min(12,radius*650/p.depth);
     if(launch && p<1) size=mix(launch.points[i].r,size,p);
@@ -164,13 +199,13 @@ function write(value,x,y,size,color) {
   ctx.fillStyle=color;
   ctx.fillText(value,x,y);
 }
-function caption(value,x,y,color=gold,font=26) {
+function caption(value,x,y,color,font,alpha=1) {
   font *= captionScale;
   ctx.save();
-  ctx.globalAlpha=1;
+  ctx.globalAlpha=clamp(alpha);
   ctx.font=`650 ${font}px Heebo, Arial,sans-serif`;
   const w=ctx.measureText(value).width+28;
-  x=Math.max(w/2+12,Math.min(width-w/2-12,x));
+  x=Math.max(w/2+12,Math.min(captionWidth-w/2-12,x));
   ctx.fillStyle='#06131bf5';
   ctx.beginPath();
   ctx.roundRect(x-w/2,y-23,w,46,12);
@@ -188,63 +223,98 @@ function beacon(p,time) {
   ctx.stroke();
   spark(p.x+22*Math.cos(time*3),p.y+22*Math.sin(time*3),4,1);
 }
-function selection(t,time) {
-  const dana=projected[8];
-  for(const [id,value] of choices) {
-    const end=projected[id];
-    stroke(dana,end,mint,.8,2);
-    const u=(time*.36)%1;
-    dot({x:mix(dana.x,end.x,u),y:mix(dana.y,end.y,u)},3,mint,1);
-    dot(end,9,mint,1);
-    if(t>1) caption(value,end.x,end.y+(id===16?39:-39),mint,23);
-  }
-  if(t>1) caption('חדר האוצר',dana.x,dana.y+52);
+function nodeLabel(node,alpha=1,below=false) {
+  const point=projected[node.id];
+  dot(point,15,'#06131b',.85*alpha);
+  dot(point,10,gold,alpha);
+  caption(node.name,point.x,point.y+(below?49:-49),gold,26,alpha);
 }
-function trace(stage,t,time,p) {
-  const index=[-1,0,0,1,2,3,3][stage];
-  const crossing=stage>=3 && stage<=5;
-  for(let i=1;i<=index;i++){
-    const a=projected[route[i-1].id], b=projected[route[i].id];
-    if(Math.min(a.depth,b.depth)<40) continue;
-    const moving=crossing && i===index;
-    const head=moving?project(focus):b;
-    if(moving) stroke(a,b,gold,.48,2);
-    ctx.save();
-    ctx.shadowColor=gold;
-    ctx.shadowBlur=12;
-    stroke(a,head,gold,.96,3.5);
-    ctx.restore();
-    dot(a,8,gold,1);
-    dot(b,8,gold,1);
-    if(moving && p>0 && p<1) {
-      for(let j=0;j<46;j++){
-        const u=Math.max(0,p-j*.006);
-        const v=project(new Vector3().lerpVectors(points[route[i-1].id],points[route[i].id],u));
-        spark(v.x,v.y+Math.sin(j*.53)*j*.16,j===0?6:2,(1-j/46)**2);
-      }
-      const above=head.y-74;
-      stroke(head,{x:head.x,y:above+22},gold,.85,1.7);
-      caption(route[i].link,head.x,above,gold,29);
+
+function edge(from,to,progress,alpha=1) {
+  const a=projected[from.id], b=projected[to.id];
+  const angle=Math.atan2(b.y-a.y,b.x-a.x);
+  const length=Math.hypot(b.x-a.x,b.y-a.y);
+  const dx=Math.cos(angle), dy=Math.sin(angle);
+  const along=d=>({x:a.x+d*dx,y:a.y+d*dy});
+  // Quiet the background immediately behind the arrow so unrelated stars
+  // cannot be mistaken for another stop on this path.
+  ctx.save();
+  ctx.lineCap='round';
+  stroke(a,b,'#06131b',.88*alpha,24);
+  ctx.restore();
+  const tip=along(length-33);
+  stroke(a,tip,mint,.85*alpha,2.5);
+  const travelled=length*progress;
+  if(progress>0) stroke(a,along(Math.min(length-33,travelled)),gold,alpha,3.5);
+  const base=along(length-46);
+  for(const sign of [-1,1]) {
+    stroke(tip,{x:base.x+sign*dy*6,y:base.y-sign*dx*6},progress===1?gold:mint,alpha,3);
+  }
+  // The light has no node ring or label. Only the line owns the relationship.
+  if(progress>0 && progress<1) {
+    for(let j=0;j<32;j++) {
+      const v=along(Math.max(0,travelled-j*2));
+      spark(v.x,v.y,j===0?5:2.5,(1-j/32)**2);
     }
   }
-  if(stage===2) selection(t,time);
-  if(stage===4 && t>6) {
-    const email=projected[2], update=projected[7];
-    const pulse=.5+.5*Math.sin(time*4);
-    stroke(email,update,violet,.55,2);
-    glow(update.x,update.y,32+15*pulse,violet,.64);
-    dot(update,9,violet,1);
-    caption('דף חדש',update.x,Math.max(121,update.y-45),violet,22);
+  const mid=along(length/2);
+  if(Math.abs(dy)>.1) {
+    mid.x-=32;
+    mid.y+=Math.sign(dy)*61;
+  } else mid.y+=34;
+  caption(to.link,mid.x,mid.y,mint,23,alpha);
+}
+
+function trace(stage,t,time,p) {
+  if(!stage) return;
+  const room=route[0];
+  if(stage===1) {
+    const point=projected[room.id];
+    if(p>.9) nodeLabel(room,ease((p-.9)*10));
+    beacon(point,time);
+    return;
+  }
+  if(stage===2) {
+    const alpha=ease((p-.83)/.17);
+    if(alpha) choices.forEach((target,i)=>{
+      edge(room,target,0,alpha);
+      nodeLabel(target,alpha,i===2);
+    });
+    nodeLabel(room);
+    beacon(projected[room.id],time);
+    return;
   }
   if(stage===6) {
-    if(p===1) route.forEach(({id,name},i)=>{
-      const node=projected[id];
-      caption(name,node.x+(i===3?-42:0),node.y+(i===1 || i===3?43:-43),gold,22);
+    // Reveal the earlier stops as the camera pulls back.
+    route.forEach((node,i)=>{
+      const alpha=ease((875-projected[node.id].x)/70);
+      if(!alpha) return;
+      if(i<route.length-1) edge(node,route[i+1],1,alpha);
+      nodeLabel(node,alpha);
     });
-  } else if(stage>0) {
-    const head=stage<=2 ? projected[8] : project(focus);
-    beacon(head,time);
+    return;
   }
+  const index=stage-2;
+  const from=route[index-1], to=route[index];
+  if(index>1) {
+    const prior=route[index-2];
+    const alpha=1-ease(p/.36);
+    if(alpha) {
+      edge(prior,from,1,alpha);
+      nodeLabel(prior,alpha);
+    }
+  }
+  edge(from,to,p);
+  if(stage===4 && t>6) {
+    const page=route[3], point=projected[page.id];
+    const alpha=ease((t-6)/.5);
+    edge(to,page,0,alpha);
+    glow(point.x,point.y,40+8*Math.sin(time*4),violet,.65*alpha);
+    nodeLabel(page,alpha);
+  }
+  nodeLabel(from);
+  nodeLabel(to);
+  if(p===0 || p===1) beacon(projected[p===0?from.id:to.id],time);
 }
 function context(stage,t,time,launch,p) {
   const arrival=stage===6 ? Math.exp(-5*(t-2.7)**2) : 0;
@@ -281,7 +351,7 @@ function reveal(stage,t,previous) {
   notes.forEach((note,i)=>{
     if(i===previous && t<.25){
       const close=1-ease(t/.25);
-      note.style.transform=`translate(455px,320px) translateX(-50%) scale(${close})`;
+      note.style.transform=`translate(455px,327px) translateX(-50%) scale(${close})`;
       note.style.opacity=close;
       return;
     }
@@ -289,14 +359,14 @@ function reveal(stage,t,previous) {
     if(note.hidden) return;
     const node=projected[route[i].id];
     note.style.setProperty('--ink',route[i].color);
-    note.style.transform=`translate(${node.x}px,${node.y+42}px) translateX(-50%) scale(${open})`;
+    note.style.transform=`translate(${node.x}px,${node.y+67}px) translateX(-50%) scale(${open})`;
     note.style.opacity=open;
     note.classList.toggle('selected',t>(stage===1?3.5:4.35));
   });
-  place.classList.toggle('filled',stage>3 || stage===3 && flight===1);
-  meeting.classList.toggle('filled',stage>4 || stage===4 && flight===1);
-  meeting.classList.toggle('receiving',stage===5 && flight>0 && flight<1);
-  meeting.classList.toggle('revised',stage>5 || stage===5 && flight===1);
+  keyFact.classList.toggle('filled',stage>3 || stage===3 && flight===1);
+  locationFact.classList.toggle('filled',stage>4 || stage===4 && flight===1);
+  locationFact.classList.toggle('receiving',stage===5 && flight>0 && flight<1);
+  locationFact.classList.toggle('revised',stage>5 || stage===5 && flight===1);
   flying.hidden=!(index>0 && flight>0 && flight<1);
   if(!flying.hidden) {
     const mark=notes[index].querySelector('mark');
@@ -305,9 +375,9 @@ function reveal(stage,t,previous) {
     const y=(a.top+a.height/2-b.top)*720/b.height;
     flying.textContent=mark.textContent;
     flying.style.color=route[index].color;
-    // Approach the correction from below so it clears the crossed-out time.
+    // Approach the correction from below so it clears the previous location.
     const u=index===3 ? Math.min(1,flight*1.19) : flight;
-    const arc=index===1 ? 52 : index===3 ? 164 : 111;
+    const arc=index===1 ? -8 : index===3 ? 164 : 111;
     flying.style.transform=`translate(${mix(x,index===3?1134:1085,u)}px,${mix(y,index===1?452:562,flight)+arc*Math.sin(flight*Math.PI)}px) translate(-50%,-50%)`;
   }
   cue.style.opacity=ease((t-[0,3.6,1.45,6,6,6,0][stage])/.45);
@@ -316,19 +386,92 @@ function reveal(stage,t,previous) {
 
 let frame;
 const entrance=[];
-const designSlide=document.querySelector('#human-design');
-function showDesignGraph() {
-  designSlide.prepend(canvas);
+const closingX=[1100,805,465,155];
+function drawClosingGraph(broken,revealed,t,time) {
+  const snap=broken ? ease((t-.45)/.8) : 0;
+  const drift=broken ? ease((t-.85)/1.25) : 0;
+  const last=route.at(-1);
+  const page=projected[last.id], journal=projected[route[2].id];
+  // Reuse the journey's graph and the very same node and edge renderers.
+  aim(6,9,time);
+  for(const point of projected) point.x+=185;
+  route.forEach(({id},i)=>{
+    projected[id].x=closingX[i];
+    projected[id].y=321;
+  });
+  page.y-=drift*(98+6*Math.sin(time*1.5));
+  // This page has exactly one visible way in. No background links survive the cut.
+  field(1,null,1,last.id);
+  shadeGraph(true);
+  if(drift) {
+    ctx.save();
+    ctx.globalCompositeOperation='destination-out';
+    glow(page.x,page.y,250,'#000',drift);
+    ctx.restore();
+  }
+  for(let i=1;i<route.length-1;i++) edge(route[i-1],route[i],1);
+  if(snap<1) {
+    if(!snap) edge(route[2],last,1);
+    else {
+      // The two halves recoil from the middle while the label fades.
+      const mid=(page.x+journal.x)/2;
+      const gap=(journal.x-page.x)*snap/2;
+      const ink='#ffae78';
+      stroke(journal,{x:mid+gap,y:journal.y},ink,1-snap,3);
+      stroke(page,{x:mid-gap,y:page.y},ink,1-snap,3);
+      caption(last.link,mid,journal.y+34,mint,23,1-snap);
+      glow(mid,journal.y,42,ink,Math.sin(Math.PI*snap));
+    }
+  }
+  for(const node of route) nodeLabel(node);
+  if(broken) {
+    if(revealed) beacon(journal,time);
+    else if(drift) glow(page.x,page.y,45,violet,drift*.5);
+  } else {
+    const u=clamp((t-.15)/2.3)*3;
+    const i=Math.min(2,Math.floor(u));
+    const x=mix(closingX[i],closingX[i+1],u-i);
+    if(u<3) spark(x,321,7,1);
+    else beacon(page,time);
+  }
+}
+
+let closingStart;
+function showClosing(current) {
+  const revealed=!!current.querySelector('.fragment.visible');
+  const personal=current.id==='your-problem';
+  const still=reduced.matches || window!==window.top || deck.isOverview();
+  const now=performance.now();
+  if(canvas.parentElement!==current) {
+    current.prepend(canvas);
+    closingStart=now;
+  }
+  if(revealed || still) closingStart=now-9000;
+  if(deck.isPaused() || document.hidden) return;
   fitBackground();
-  aim(6,9,0);
-  field(.35,null,1);
-  if(designSlide.querySelector('.fragment.visible')) trace(6,9,0,1);
-  shadeGraph();
+  let last=-Infinity;
+  function tick(now) {
+    if(!still) frame=requestAnimationFrame(tick);
+    if(now-last<30) return;
+    last=now;
+    const t=(now-closingStart)/1000, time=still?0:now/1000;
+    ctx.clearRect(-padX,-padY,1280+2*padX,720+2*padY);
+    ctx.save();
+    if(personal) {
+      const fade=ease(t/1.1), pan=ease((t-.9)/1.25);
+      const x=mix(640,307,pan);
+      glow(x,360,355,mint,.11*fade);
+      if(fade) orb(x,360,fade*182,time,.25);
+    } else drawClosingGraph(current.id==='missing-link',revealed,t,time);
+    ctx.restore();
+  }
+  tick(now);
 }
 function syncJourney(event) {
   cancelAnimationFrame(frame);
   for(const animation of entrance.splice(0)) animation.cancel();
-  if(deck.getCurrentSlide()===designSlide) { showDesignGraph(); return; }
+  const current=deck.getCurrentSlide();
+  if(current?.matches('.graph-ending,#your-problem')) { showClosing(current); return; }
   if(canvas.parentElement!==slide) slide.prepend(canvas);
   if(deck.getCurrentSlide()!==slide || deck.isPaused() || document.hidden) return;
   fitBackground();
@@ -370,10 +513,10 @@ function syncJourney(event) {
     ctx.globalAlpha=1;
     const p=launch ? ease((t-.12)/1.42) : 1;
     field(stage===0 ? 0 : stage===6 ? .35 : 1,launch,p);
+    shadeGraph();
     ctx.save();
     trace(stage,t,time,progress);
     ctx.restore();
-    shadeGraph();
     if(launch && t<.62) connect(Math.min(launch.launchTime,2.4-t*2.4));
     context(stage,t,time,launch,p);
     reveal(stage,launch?t-1.35:t,previous);
@@ -383,7 +526,7 @@ function syncJourney(event) {
 for(const event of ['ready','slidechanged','fragmentshown','fragmenthidden','paused','resumed','overviewshown','overviewhidden']) deck.on(event,syncJourney);
 reduced.addEventListener('change',syncJourney);
 deck.on('resize',()=>{
-  if(deck.getCurrentSlide()===designSlide) { showDesignGraph(); return; }
+  if(deck.getCurrentSlide()?.matches('.graph-ending,#your-problem')) { syncJourney(); return; }
   if(deck.getCurrentSlide()!==slide) return;
   if(reduced.matches || window!==window.top || deck.isOverview()) syncJourney();
   else fitBackground();

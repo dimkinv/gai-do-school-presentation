@@ -1,0 +1,124 @@
+.reveal .slides .closing {
+  height:100%;
+  text-align:center;
+  --mint:#91ffda;
+  --gold:#ffd280;
+}
+.closing :is(h2,p) { margin:0; }
+.closing > h2 {
+  position:absolute;
+  inset:42px 0 auto;
+  font-size:66px;
+  line-height:1.22;
+  text-shadow:0 3px 18px #050c10;
+}
+.reveal .closing canvas {
+  position:absolute;
+  max-width:none;
+  max-height:none;
+  pointer-events:none;
+}
+.graph-ending { --caption-scale:1.12; }
+.graph-reveal,.agent-prediction {
+  position:absolute;
+  inset:458px 40px auto;
+  text-shadow:0 2px 15px #050c10;
+}
+.graph-reveal strong {
+  display:block;
+  color:var(--mint);
+  font-size:94px;
+  line-height:1.2;
+}
+.graph-reveal p { margin-top:12px; font-size:37px; line-height:1.35; text-wrap:balance; }
+#missing-link .graph-reveal strong { color:var(--gold); }
+#missing-link .graph-reveal p { font-size:43px; }
+#missing-link .agent-prediction { top:513px; font-size:49px; }
+#missing-link:has(.graph-reveal.visible) .agent-prediction { visibility:hidden; }
+
+#stem > h2 { top:35px; font-size:51px; }
+.stem-examples {
+  position:absolute;
+  inset:126px 0 120px;
+  display:flex;
+  gap:5px;
+  direction:rtl;
+}
+.stem-examples article {
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  background:#0b1a22;
+}
+.stem-examples article::before,.stem-examples article::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.stem-examples article::before {
+  background:url("assets/stem-challenges.png") var(--crop) 46% / 300% auto no-repeat;
+  opacity:.55;
+  filter:saturate(.65);
+}
+.stem-examples .energy { --crop:100%; }
+.stem-examples .medicine::before {
+  background:url("assets/stem-research.png") center 48% / cover no-repeat;
+}
+.stem-examples .city { --crop:0%; }
+.stem-examples article::after {
+  background:linear-gradient(transparent 45%,#03101799 69%,#031017fa 100%);
+}
+.stem-examples article:has(.visible)::before { opacity:1; filter:none; }
+.stem-examples .fragment {
+  position:absolute;
+  z-index:1;
+  inset:auto 18px 23px;
+}
+.stem-examples p {
+  color:white;
+  font-size:34px;
+  font-weight:650;
+  line-height:1.27;
+  text-shadow:0 2px 8px #030a10;
+  text-wrap:balance;
+}
+.engineering-message {
+  position:absolute;
+  inset:auto 22px 34px;
+  font-size:38px;
+  line-height:1.35;
+}
+.engineering-message strong { color:var(--mint); }
+#your-problem h2 {
+  inset:50% 93px auto auto;
+  transform:translateY(-50%);
+  font-size:94px;
+  text-align:right;
+  line-height:1.15;
+}
+#your-problem em { color:var(--mint); font-style:normal; }
+
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:7/5) {
+  .graph-ending { --caption-scale:1.25; }
+  .graph-ending > h2 { top:-10px; }
+  .graph-reveal { top:475px; }
+  .graph-reveal p { font-size:43px; }
+  #stem > h2 { top:-28px; font-size:54px; }
+  .stem-examples { inset:84px 0 56px; }
+  .stem-examples .fragment { inset-inline:12px; }
+  .stem-examples p { font-size:36px; }
+  .engineering-message { bottom:-46px; font-size:41px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .graph-ending.present .graph-reveal.visible strong { animation:arrive .5s backwards; }
+  .graph-ending.present .graph-reveal.visible p { animation:arrive .5s .48s backwards; }
+  #missing-link.present .agent-prediction { animation:arrive .55s 1.7s backwards; }
+  #stem.present .stem-examples { animation:arrive .6s backwards; }
+  .stem-examples article::before { transition:filter .6s,opacity .6s,transform 1.2s; }
+  .stem-examples article:has(.visible)::before { transform:scale(1.045); }
+  .stem-examples .visible p,.engineering-message.visible p { animation:arrive .55s backwards; }
+  #your-problem.present h2 { animation:final-question .95s 1.95s backwards; }
+  @keyframes final-question {
+    from { opacity:0; transform:translate(35px,-50%); }
+  }
+}

@@ -51,12 +51,12 @@
   transform-origin:50% 0;
 }
 .journey .source-note::before {
-  content:""; position:absolute; left:50%; top:-37px; width:2px; height:36px;
+  content:""; position:absolute; left:50%; top:-44px; width:2px; height:43px;
   background:linear-gradient(var(--gold),var(--ink));
 }
 .journey .source-note h3 { font-size:34px; color:var(--ink); margin-bottom:10px; }
-.journey .source-note p { font-size:30px; line-height:1.48; }
-.journey .source-note mark { color:inherit; background:transparent; border-radius:7px; }
+.journey .source-note p { font-size:30px; line-height:1.48; text-wrap:balance; }
+.journey .source-note mark { white-space:nowrap; color:inherit; background:transparent; border-radius:7px; }
 .journey .source-note.selected mark {
   color:var(--ink); background:color-mix(in srgb,var(--ink) 12%,transparent);
   box-shadow:0 0 18px color-mix(in srgb,var(--ink) 18%,transparent);

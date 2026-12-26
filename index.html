@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="capacity.css">
   <link rel="stylesheet" href="graph.css?v=2">
   <link rel="stylesheet" href="agent.css">
-  <link rel="stylesheet" href="journey.css?v=2">
+  <link rel="stylesheet" href="journey.css?v=3">
+  <link rel="stylesheet" href="closing.css?v=2">
   <script defer src="vendor/reveal.js/dist/reveal.js"></script>
   <script defer src="vendor/reveal.js/plugin/notes/notes.js"></script>
   <script defer src="presentation.js?v=5"></script>
@@ -25,7 +26,7 @@
   <script type="module" src="capacity.js"></script>
   <script type="module" src="graph.js?v=7"></script>
   <script type="module" src="agent.js?v=3"></script>
-  <script type="module" src="journey.js?v=6"></script>
+  <script type="module" src="journey.js?v=8"></script>
 <style>
     /* Reserve clue space so each source heading stays in place during reveals. */
     .retrieval[data-phase="0"] .source p { display:block; visibility:hidden; }
@@ -37,20 +38,10 @@
     .map-key strong { position:absolute; transform:translateX(-50%); }
     .map-key .node-label { left:640px; top:465px; }
     .map-key .edge-label { left:850px; top:365px; }
+    .map-key .edge-label.destination-label { left:430px; }
     .quest-map { position:absolute; width:490px; left:195px; top:535px; color:#ffd29b; }
     .retrieval:not([data-phase="0"]) .quest-map { display:none; }
     .quest-map text { font:600 21px Heebo,sans-serif; fill:#f1debe; }
-    #human-design, #stem { height:100%; }
-    #human-design canvas { position:absolute; max-width:none; max-height:none; pointer-events:none; }
-    .closing-title { position:relative; margin:35px auto 0; font-size:56px; line-height:1.25; }
-    .graph-comment { position:absolute; top:215px; right:30px; width:350px; text-align:right; font-size:34px; line-height:1.45; }
-    .graph-comment strong { color:#ffd280; }
-    #stem .closing-title { margin-top:78px; }
-    .stem-examples { position:absolute; inset:228px 54px auto; display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
-    .stem-examples article { border-top:3px solid var(--accent); padding:27px 21px; background:linear-gradient(#14282eaa,transparent); text-align:right; }
-    .stem-examples h3 { font-size:38px; color:var(--accent); margin:12px 0; }
-    .stem-examples p { margin:0; font-size:31px; line-height:1.48; }
-    .stem-examples .illustration { font-size:54px; line-height:1; }
     #thanks { height:720px; isolation:isolate; background:radial-gradient(ellipse at 26% 50%,#483a752e,transparent 48%); }
     #thanks .constellation { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
     #thanks .farewell { position:absolute; right:92px; top:230px; text-align:right; }
@@ -388,6 +379,7 @@
           <div class="map-key">
             <strong class="node-label">צומת</strong>
             <strong class="edge-label">קשר</strong>
+            <strong class="edge-label destination-label">קשר</strong>
           </div>
         </div>
         <h2 class="recall"></h2>
@@ -437,17 +429,17 @@
             <div dir="rtl"><b>מערה</b><strong>מגדל השעון</strong></div>
           </div>
         </div>
-        <article class="source-note" data-stop="dana">
-          <h3>חדר האוצר</h3><p>בכניסה עומד שומר. על הדלת דרקון מוזהב.<br><mark>רק מפתח הירח פותח אותה.</mark></p>
+        <article class="source-note" data-stop="room">
+          <h3>מתוך מדריך המשחק</h3><p>בכניסה עומד שומר. על הדלת דרקון מוזהב.<br><mark>רק מפתח הירח פותח אותה.</mark></p>
         </article>
-        <article class="source-note" data-stop="trip">
-          <h3>מדריך החפצים</h3><p>על <mark>מפתח הירח</mark> חרוט סהר.<br>שומרת האוצר רשמה ביומן היכן החביאה אותו.</p>
+        <article class="source-note" data-stop="key">
+          <h3>מתוך מדריך החפצים</h3><p>על <mark>מפתח הירח</mark> חרוט סהר.<br>שומרת האוצר רשמה ביומן היכן החביאה אותו.</p>
         </article>
-        <article class="source-note" data-stop="email">
-          <h3>יומן שומרת האוצר</h3><p>החבאתי את מפתח הירח <mark>במערה</mark>.</p>
+        <article class="source-note" data-stop="journal">
+          <h3>מתוך יומן שומרת האוצר</h3><p>החבאתי את מפתח הירח <mark>במערה</mark>.</p>
         </article>
         <article class="source-note" data-stop="update">
-          <h3>הדף האחרון ביומן</h3><p>המערה הוצפה! העברתי את מפתח הירח <mark>למגדל השעון</mark>.</p>
+          <h3>מתוך הדף האחרון ביומן</h3><p>המערה הוצפה! העברתי את מפתח הירח <mark>למגדל השעון</mark>.</p>
         </article>
         <div class="journey-cue"></div>
         <div class="journey-answer"><span>מפתח הירח</span> מסתתר <strong>במגדל השעון.</strong></div>
@@ -463,22 +455,91 @@
         <div class="fragment"><aside class="notes"><div dir="rtl">מה השתנה בין שני הדפים? האם הדלת עדיין נפתחת באותו מפתח?</div></aside></div>
         <div class="fragment"><aside class="notes"><div dir="rtl">
           <b>חזרה למודל · לבדוק את התשובה</b><br>
-          המודל קיבל את השאלה ואת המידע שמצאנו וניסח תשובה. מי יכול להראות על המסלול מאיפה הגיע כל פרט? מה היינו עונים אילו פספסנו את העדכון?
+          המודל קיבל את השאלה ואת המידע שמצאנו וניסח תשובה. מי יכול להראות על המסלול מאיפה הגיע כל פרט? איזה דף שינה את התשובה שלנו?
         </div></aside></div>
       </section>
-      <section id="human-design" aria-labelledby="design-title">
-        <h2 class="closing-title" id="design-title">איך המודל ידע איזה דף ביומן לקרוא?</h2>
-        <p class="fragment graph-comment">אנשים בנו כלי שמאפשר למודל <strong>לחפש בגרף.</strong></p>
-        <aside class="notes"><div dir="rtl">אנשים פיתחו מודל שיכול לנהל איתנו שיחה. לפעמים הוא עונה כל כך יפה שנדמה שהוא כבר יכול לפתור הכול. אבל נניח שיש מיליון דפים ביומן. איך הוא ימצא דווקא את הדף שבו שומרת האוצר כתבה שהעבירה את המפתח? תנו לכיתה רגע לחשוב.<br><br>לחצו והצביעו על המסלול המואר. כאן נכנסה החלטה של מהנדסים: להשתמש בגרף ידע כדי לחבר בין החדר, המפתח והדפים שמזכירים אותו. הם בנו כלי חיפוש שהסוכן יכול להפעיל. כך המודל מקבל את הרמז הדרוש בתוך ההקשר שלו.<br><br>זו בעיה אחת שאנשים מצאו לה פתרון. אילו בעיות עוד מחכות לאנשים שיפתרו אותן?</div></aside>
-      </section>
-      <section id="stem" aria-labelledby="stem-title">
-        <h2 id="stem-title" class="closing-title">איזו בעיה הייתם רוצים לפתור?</h2>
-        <div class="stem-examples">
-          <article style="--accent:#88deff"><span class="illustration" aria-hidden="true">🌌</span><h3>פיזיקה</h3><p>ממה עשוי החומר האפל?</p></article>
-          <article style="--accent:#bcecd7"><span class="illustration" aria-hidden="true">🩺</span><h3>רפואה</h3><p>איך נזהה מחלה עוד לפני שמופיעים תסמינים?</p></article>
-          <article style="--accent:#ffd280"><span class="illustration" aria-hidden="true">🌳</span><h3>הנדסה</h3><p>איך נקרר את הרחובות שלנו בגל החום הבא?</p></article>
+      <section id="human-design" class="closing graph-ending" aria-labelledby="design-title">
+        <h2 id="design-title">רגע… מי עזר למי?</h2>
+        <aside class="notes"><div dir="rtl">
+          עד עכשיו שאלנו איך הבינה המלאכותית עזרה לנו למצוא את המפתח. בואו נהפוך לרגע את השאלה. מי עזר לבינה המלאכותית?<br><br>
+          <b>חכו לכמה תשובות. הצביעו על החצים.</b><br>
+          מי החליט מה יהיו הצמתים ומה יהיו הקשרים? מי בנה לסוכן כלי שיכול לעבור מהחדר למפתח ומשם ליומן?
+        </div></aside>
+        <div class="fragment graph-reveal">
+          <strong>אנשים.</strong>
+          <p>מהנדסות ומהנדסים בנו את גרף הידע הזה ואת כלי החיפוש של הסוכן.</p>
+          <aside class="notes"><div dir="rtl">
+            אנשים. במשחק יש המון דפים. איך מוצאים מתוכם את הדף שעונה בדיוק על השאלה שלנו?<br><br>
+            מהנדסות ומהנדסים בחרו איך לארגן את המידע בגרף ובנו את כלי החיפוש. בזכות העבודה הזאת הסוכן הצליח למצוא את העדכון. עכשיו בואו נראה מה קורה כשמשנים דבר קטן אחד.
+          </div></aside>
         </div>
-        <aside class="notes"><div dir="rtl">תנו לכיתה לבחור שאלה אחת. מה כבר ידוע עליה? מה עדיין צריך לגלות, למדוד או לבנות?<br><br>למשל, בעיר חמה אפשר לשאול את ה־AI איפה כדאי לשתול עצים. מישהו עדיין צריך לצאת לרחוב, למדוד טמפרטורות בשמש ובצל, להשוות בין מקומות ולהחליט איפה עץ יעזור הכי הרבה. אחרי ששותלים, צריך גם לבדוק מה השתנה.<br><br>בשביל זה לומדים STEM: מדעים עוזרים לנו לשאול ולבדוק, מתמטיקה להשוות תוצאות, וטכנולוגיה והנדסה לבנות פתרון ולשפר אותו. גם אתם יכולים לבחור בעיה שחשובה לכם. מה הייתם רוצים לגלות או לבנות?</div></aside>
+      </section>
+      <section id="missing-link" class="closing graph-ending" aria-labelledby="link-title">
+        <h2 id="link-title">ומה אם שכחנו לחבר דף אחד?</h2>
+        <p class="agent-prediction">לאן הסוכן ישלח אותנו עכשיו?</p>
+        <aside class="notes"><div dir="rtl">
+          <b>תנו לקשר להיעלם והצביעו על הדף שנשאר בצד.</b><br>
+          הדף האחרון עדיין קיים, אבל שכחנו לחבר אותו ליומן. נניח שהסוכן יכול לחפש רק דרך הקשרים האלה. בואו נלך איתו. חדר האוצר, מפתח הירח, היומן… ומה כתוב שם?<br><br>
+          לאן הסוכן ישלח אותנו עכשיו? <b>חכו לתשובה לפני הלחיצה.</b>
+        </div></aside>
+        <div class="fragment graph-reveal">
+          <strong>למערה.</strong>
+          <p>איך נוודא שכל דף חדש יתחבר ליומן הנכון?</p>
+          <aside class="notes"><div dir="rtl">
+            למערה. ואנחנו יודעים שהמפתח כבר במגדל השעון. המודל נשאר אותו מודל, אבל הפעם העדכון לא הגיע אליו.<br><br>
+            והנה לנו בעיה הנדסית חדשה. איך נוודא שכל דף חדש יתחבר ליומן הנכון? <b>בקשו רעיון מהכיתה.</b><br>
+            למשל, אפשר לבקש מהבינה המלאכותית להציע לאיזה יומן הדף שייך. מהנדסים צריכים לתכנן גם בדיקה שתתריע אם דף נשאר בלי קשר. ואיך נבדוק שהפתרון עובד גם כשיש מיליון דפים?
+          </div></aside>
+        </div>
+      </section>
+      <section id="stem" class="closing" aria-labelledby="stem-title">
+        <h2 id="stem-title">יש לנו בינה מלאכותית. פתרנו את כל הבעיות?</h2>
+        <aside class="notes"><div dir="rtl">
+          במשחק שלנו טעות קטנה שלחה אותנו למערה הלא נכונה. מחוץ למשחק יש שאלות הרבה יותר קשות. עכשיו, כשיש לנו בינה מלאכותית, מי עדיין צריך לפתור אותן?<br><br>
+          <b>לחצו כדי להציג כל שאלה בתורה.</b>
+        </div></aside>
+        <div class="stem-examples">
+          <article class="energy">
+            <div class="fragment">
+              <p>איך נספק לכולם אנרגיה נקייה במחיר סביר?</p>
+              <aside class="notes"><div dir="rtl">
+                השמש שקעה, ובכל הבתים מדליקים את האורות. מאיפה יגיע החשמל? בינה מלאכותית יכולה לעזור לחזות כמה חשמל נצטרך בערב. מי יתכנן את מערכת האגירה ויבדוק שהיא עובדת?
+              </div></aside>
+            </div>
+          </article>
+          <article class="medicine">
+            <div class="fragment">
+              <p>איך נפתח תרופות למחלות שעדיין אין להן טיפול?</p>
+              <aside class="notes"><div dir="rtl">
+                נניח שבינה מלאכותית הציעה לחוקרת חומר שיכול להפוך לתרופה. איך נדע אם הוא באמת עוזר? צריך לתכנן ניסויים, למדוד ולבדוק את התוצאות.
+              </div></aside>
+            </div>
+          </article>
+          <article class="city">
+            <div class="fragment">
+              <p>איך נקרר את הרחובות שלנו בגל החום הבא?</p>
+              <aside class="notes"><div dir="rtl">
+                תחשבו על הדרך שלכם לבית הספר ביום חם. איפה הכי חסר צל? אפשר להיעזר בבינה מלאכותית כדי להשוות בין הצעות. איך נמדוד אם באמת נעים יותר ללכת שם אחרי השינוי?
+              </div></aside>
+            </div>
+          </article>
+        </div>
+        <div class="fragment engineering-message">
+          <p>גם עם בינה מלאכותית, אנחנו עדיין צריכים <strong>מהנדסות ומהנדסים.</strong></p>
+          <aside class="notes"><div dir="rtl">
+            בינה מלאכותית כבר עוזרת לנו לחקור, לכתוב קוד ולנסות רעיונות. ועדיין צריך אנשים שיבחרו איזו בעיה לפתור, יבנו פתרון ויבדקו מה קורה כשהוא פוגש את העולם האמיתי.<br><br>
+            בשביל זה אנחנו לומדים מדעים, טכנולוגיה, הנדסה ומתמטיקה. כל מה שנלמד יעזור לנו גם לשאול את הבינה המלאכותית שאלות טובות יותר ולבדוק את התשובות שלה.
+          </div></aside>
+        </div>
+      </section>
+      <section id="your-problem" class="closing" aria-labelledby="your-title">
+        <h2 id="your-title">איזו בעיה <em>אתם</em><br>תרצו לפתור?</h2>
+        <aside class="notes"><div dir="rtl">
+          כשאני הייתי בגילכם, לא היה לי כלי כזה. לכם יש.<br><br>
+          תחשבו על משהו שהייתם רוצים לשנות בבית הספר, בשכונה או בעולם. מה הייתם מבקשים מהבינה המלאכותית לעשות? ואיך הייתם בודקים בעצמכם שהפתרון עובד?<br><br>
+          <b>תנו לכיתה כמה שניות לחשוב והזמינו תשובה אחת.</b><br>
+          אולי בעוד כמה שנים מישהי או מישהו מכם יפתרו בעיה שהיום אפילו אני לא יודע איך לגשת אליה.
+        </div></aside>
       </section>
       <section id="thanks" aria-labelledby="thanks-title">
         <svg class="constellation" viewBox="0 0 1280 720" fill="none" aria-hidden="true">
